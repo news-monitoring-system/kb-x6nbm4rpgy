@@ -345,8 +345,10 @@ function renderList(){
     html+='<div class="item '+c+(news?'':' compact')+'">'+av+'<div class="body">'
       +'<div class="meta">'+badge+(fresh?'<span class="new">NEW</span>':'')+'<span>'+hm(r.time)+' · '+ago(r.time)+'</span>'+(r.src?'<span>· '+esc(r.src)+'</span>':'')+'</div>'
       +title+rep
-      +'<button class="more" data-open="'+esc(key)+'">'+(openSet[key]?'▲ 접기':(news?'▼ 판단·팩트체크·대응 전체 보기':'▼ 내용 보기'))+'</button>'
-      +'<div class="full'+(openSet[key]?' open':'')+'">'+linkify(r.text)+'</div></div></div>';
+      +(kindOf(r)==='people'  // 인사·부고는 접지 않고 늘 펼쳐 둔다 (12/9 운영자)
+        ?'<div class="full open">'+linkify(r.text)+'</div></div></div>'
+        :'<button class="more" data-open="'+esc(key)+'">'+(openSet[key]?'▲ 접기':(news?'▼ 판단·팩트체크·대응 전체 보기':'▼ 내용 보기'))+'</button>'
+         +'<div class="full'+(openSet[key]?' open':'')+'">'+linkify(r.text)+'</div></div></div>');
   });
   if(L.length>limit){html+='<button class="morebtn" id="moreList">더 보기 ('+(L.length-limit)+'건 남음)</button>';}
   $('list').innerHTML=html;
