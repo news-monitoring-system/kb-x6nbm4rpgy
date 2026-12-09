@@ -252,22 +252,34 @@ function avText(s){s=(s||'').replace(/^www\./,'');return s.replace(/[^가-힣A-Z
 
 function tick(){var d=new Date();$('now').textContent=d.getFullYear()+'.'+p2(d.getMonth()+1)+'.'+p2(d.getDate())+' ('+DN[d.getDay()]+') '+hm(d);}
 function load(){
-  var cb='__kb'+(++n), s=document.createElement('script'), done=false;
-  window[cb]=function(res){done=true;delete window[cb];s.remove();parse(res);};
+  // 회사 네트워크가 구글 시트 읽기를 막는 경우가 있어서 (12/9 교보 회사 PC),
+  // 먼저 같은 사이트의 data.json(이 PC 가 몇 분마다 올림)으로 그리고, 시트가 읽히면 더 새 것으로 다시 그린다.
+  var my=++n;
+  if(window.fetch){fetch('data.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(res){
+    if(res&&my===n&&src!=='live'){fileAt=res.exported||'';parse(res,'file');}
+  }).catch(function(){});}
+  var cb='__kb'+my, s=document.createElement('script'), done=false;
+  window[cb]=function(res){done=true;delete window[cb];s.remove();parse(res,'live');};
   s.onerror=function(){fail();};
   setTimeout(function(){if(!done){fail();}},20000);
   s.src='https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?tqx=out:json;responseHandler:'+cb+'&sheet='+encodeURIComponent(TAB)+'&_='+Date.now();
   document.body.appendChild(s);
 }
-function fail(){$('live').className='live off';$('liveTxt').textContent='연결 끊김 · 1분 뒤 재시도';}
-function parse(res){
-  if(!res||res.status!=='ok'){fail();return;}
+var src='', fileAt='';
+function fail(){
+  src='';
+  if(rows.length&&fileAt){$('live').className='live';$('liveTxt').textContent='몇 분 간격 갱신 · '+fileAt.slice(11,16);return;}
+  $('live').className='live off';$('liveTxt').textContent='연결 끊김 · 1분 뒤 재시도';
+}
+function parse(res,from){
+  if(!res||res.status!=='ok'){if(from==='live')fail();return;}
   rows=(res.table.rows||[]).map(function(r){
     var c=r.c||[], v=function(i){return c[i]&&c[i].v!=null?String(c[i].v):'';};
     return {time:pd(v(0)),kind:v(1),grade:v(2),title:v(8)||v(3),src:v(4),rep:v(5),text:v(6),link:v(7)};
   }).filter(function(r){return r.time&&r.kind!=='시험';});
   rows.sort(function(a,b){return b.time-a.time;});
-  $('live').className='live';$('liveTxt').textContent=(innerWidth<560?'실시간 ':'실시간 관제 · ')+hm(new Date());
+  if(from==='live'){src='live';$('live').className='live';$('liveTxt').textContent=(innerWidth<560?'실시간 ':'실시간 관제 · ')+hm(new Date());}
+  else{$('live').className='live';$('liveTxt').textContent='몇 분 간격 갱신 · '+(fileAt.slice(11,16)||hm(new Date()));}
   render();
 }
 
