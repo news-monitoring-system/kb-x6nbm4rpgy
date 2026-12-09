@@ -122,6 +122,7 @@ a.title:hover{color:var(--gold2)}
 .copy:hover{background:var(--gold);color:#0b1220}
 .copy.done{background:var(--good-c);border-color:rgba(10,172,35,.6);color:var(--good-t)}
 .more{margin-top:9px;border:0;background:none;color:var(--ink2);font-size:12.5px;padding:0;font-weight:600}
+.acts{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:9px}.acts .more{margin-top:0}.copy.sm{padding:4px 10px;font-size:12px}
 .more:hover{color:var(--gold)}
 .full{display:none;margin-top:9px;white-space:pre-wrap;font-size:13px;color:#cbd2de;background:#0e1626;border:1px solid var(--line);border-radius:8px;padding:13px;word-break:break-all}
 .full a{color:var(--gold2)}
@@ -240,6 +241,20 @@ var AVC=['#2b3a67','#3b4f8f','#155e75','#5b3a9b','#8a5a14','#8a2b5a','#1f6b3a','
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function linkify(s){return esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');}
 // 인사·부고 알림 글을 '[연합뉴스 부고]' 머리말 없이 한 건씩 나눈다 — 텔레그램 복사본과 같은 글 (12/9 운영자 '인사 부고 복사본')
+// 12/9 운영자 '다른 것도 복사본': 기사 알림을 남에게 넘길 깔끔한 모양으로 — 할 일 안내(→)·AI 판단 실패 안내·AI 분석은 빼고
+// 머리말·등급·제목·링크·매체·시각·교보생명 언급 문장만 (텔레그램 복사본과 같은 모양. AI 판단 알림은 언급 문장 대신 [교보생명 관련])
+function newsCopy(r){
+  var t=String(r.text||'').replace(/\r/g,''), L=t.split('\n');
+  var out=[/^\[[^\]\n]*알림\]$/.test(L[0])?L[0]:'[교보생명 뉴스 알림]'];
+  if(r.grade)out.push(r.grade);
+  var sp=L.filter(function(s){return s.indexOf('📣 확산')===0;})[0];if(sp)out.push(sp);
+  var i=r.link?L.indexOf(r.link):-1, st=(i>=0&&L[i+1]&&L[i+1].indexOf(' · ')>0)?L[i+1]:(r.src||'');
+  out.push(r.title);if(r.link)out.push(r.link);if(st)out.push(st);
+  var m=t.match(/\n\[교보생명 언급\]\n((?:· [^\n]*(?:\n|$))+)/);
+  if(m){out.push('','[교보생명 언급]',m[1].replace(/\s+$/,''));}
+  else{var a=t.match(/\[교보생명 관련\][ \t]*\n?([\s\S]*?)(?:\n[ \t]*\n|$)/);if(a&&a[1].trim())out.push('','[교보생명 관련] '+a[1].trim());}
+  return out.join('\n');
+}
 function peopleBlocks(t){var a=String(t||'').replace(/\r/g,'').split(/\n[ \t]*\n/).map(function(s){return s.trim();}).filter(Boolean);if(a.length>1&&/^\[연합뉴스[^\]\n]*\]$/.test(a[0]))a.shift();return a;}
 function pd(v){var m=/Date\((\d+),(\d+),(\d+),?(\d+)?,?(\d+)?,?(\d+)?\)/.exec(v||'');return m?new Date(+m[1],+m[2],+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0)):null;}
 function p2(x){return (x<10?'0':'')+x;}
@@ -256,10 +271,10 @@ function avText(s){s=(s||'').replace(/^www\./,'');return s.replace(/[^가-힣A-Z
 function tick(){var d=new Date();$('now').textContent=d.getFullYear()+'.'+p2(d.getMonth()+1)+'.'+p2(d.getDate())+' ('+DN[d.getDay()]+') '+hm(d);}
 function load(){
   // 회사 네트워크가 구글 시트 읽기를 막는 경우가 있어서 (12/9 교보 회사 PC),
-  // 먼저 같은 사이트의 data.json(이 PC 가 몇 분마다 올림)으로 그리고, 시트가 읽히면 더 새 것으로 다시 그린다.
+  // 먼저 같은 사이트의 data.json(이 PC 가 1분마다 바뀐 것을 올림)으로 그리고, 시트가 읽히면 더 새 것으로 다시 그린다.
   var my=++n;
   if(window.fetch){fetch('data.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(res){
-    if(res&&my===n&&src!=='live'){fileAt=res.exported||'';parse(res,'file');}
+    if(res&&my===n&&src!=='live'){fileAt=res.exported||'';fileSeen=Date.now();parse(res,'file');}
   }).catch(function(){});}
   var cb='__kb'+my, s=document.createElement('script'), done=false;
   window[cb]=function(res){done=true;delete window[cb];s.remove();parse(res,'live');};
@@ -268,11 +283,13 @@ function load(){
   s.src='https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?tqx=out:json;responseHandler:'+cb+'&sheet='+encodeURIComponent(TAB)+'&_='+Date.now();
   document.body.appendChild(s);
 }
-var src='', fileAt='';
+var src='', fileAt='', fileSeen=0, FILE_HOW='이 PC가 1분마다 올리는 자료로 갱신 중 (회사망에서는 텔레그램보다 1~2분 늦을 수 있음)';
+function liveOn(t,how){$('live').className='live';$('live').title=how;$('liveTxt').textContent=(innerWidth<560?'실시간 ':'실시간 관제 · ')+hm(t);}
 function fail(){
   src='';
-  if(rows.length&&fileAt){$('live').className='live';$('liveTxt').textContent='몇 분 간격 갱신 · '+fileAt.slice(11,16);return;}
-  $('live').className='live off';$('liveTxt').textContent='연결 끊김 · 1분 뒤 재시도';
+  // 12/9 운영자 '기본적으로 실시간 모드로': 회사망처럼 시트가 막혀도 1분마다 올라오는 data.json 을 3분 안에 받았으면 실시간 관제로 둔다
+  if(rows.length&&fileSeen&&Date.now()-fileSeen<180000){liveOn(new Date(fileSeen),FILE_HOW);return;}
+  $('live').className='live off';$('live').title='';$('liveTxt').textContent='연결 끊김 · 1분 뒤 재시도';
 }
 function parse(res,from){
   if(!res||res.status!=='ok'){if(from==='live')fail();return;}
@@ -281,8 +298,8 @@ function parse(res,from){
     return {time:pd(v(0)),kind:v(1),grade:v(2),title:v(8)||v(3),src:v(4),rep:v(5),text:v(6),link:v(7)};
   }).filter(function(r){return r.time&&r.kind!=='시험';});
   rows.sort(function(a,b){return b.time-a.time;});
-  if(from==='live'){src='live';$('live').className='live';$('liveTxt').textContent=(innerWidth<560?'실시간 ':'실시간 관제 · ')+hm(new Date());}
-  else{$('live').className='live';$('liveTxt').textContent='몇 분 간격 갱신 · '+(fileAt.slice(11,16)||hm(new Date()));}
+  if(from==='live'){src='live';liveOn(new Date(),'구글 시트에서 바로 받는 중');}
+  else{liveOn(new Date(fileSeen||Date.now()),FILE_HOW);}
   render();
 }
 
@@ -363,7 +380,8 @@ function renderList(){
       +title+rep
       +(people  // 인사·부고는 접지 않고 늘 펼쳐 두고(12/9 운영자), 한 건마다 '내용 복사' 단추
         ?(function(bl){var cut=r.text.length>=3000;return bl.map(function(b,i){return '<div class="rep pp"><div class="t">'+esc(b)+(cut&&i===bl.length-1?'<span class="k">… 알림판 칸 길이 때문에 뒷부분이 잘렸습니다. 전체는 텔레그램 복사본에 있습니다.</span>':'')+'</div><button class="copy" data-copy="'+esc(b)+'" data-lb="내용 복사" data-msg="이 인사·부고 내용만 복사했습니다. 붙여넣기(Ctrl+V) 하세요.">내용 복사</button></div>';}).join('');})(peopleBlocks(r.text))+'</div></div>'
-        :'<button class="more" data-open="'+esc(key)+'">'+(openSet[key]?'▲ 접기':(news?'▼ 판단·팩트체크·대응 전체 보기':'▼ 내용 보기'))+'</button>'
+        :'<div class="acts"><button class="more" data-open="'+esc(key)+'">'+(openSet[key]?'▲ 접기':(news?'▼ 판단·팩트체크·대응 전체 보기':'▼ 내용 보기'))+'</button>'
+         +(news?'<button class="copy sm" data-copy="'+esc(newsCopy(r))+'" data-lb="알림 복사" data-msg="알림을 깔끔하게 복사했습니다 (할 일 안내·AI 분석 제외). 붙여넣기(Ctrl+V) 하세요.">알림 복사</button>':'')+'</div>'
          +'<div class="full'+(openSet[key]?' open':'')+'">'+linkify(r.text)+'</div></div></div>');
   });
   if(L.length>limit){html+='<button class="morebtn" id="moreList">더 보기 ('+(L.length-limit)+'건 남음)</button>';}
@@ -420,7 +438,7 @@ function drawChart(days){
 function toast(t){var e=$('toast');e.textContent=t;e.className='toast show';clearTimeout(e._t);e._t=setTimeout(function(){e.className='toast';},1800);}
 function copyText(t,btn){
   var lb=btn.getAttribute('data-lb')||'보고 문장 복사', msg=btn.getAttribute('data-msg')||'보고 문장만 복사했습니다. 붙여넣기(Ctrl+V) 하세요.';
-  var ok=function(){btn.textContent='복사됨 ✓';btn.className='copy done';toast(msg);setTimeout(function(){btn.textContent=lb;btn.className='copy';},1800);};
+  var ok=function(){btn.textContent='복사됨 ✓';btn.classList.add('done');toast(msg);setTimeout(function(){btn.textContent=lb;btn.classList.remove('done');},1800);};
   var old=function(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){toast('복사가 막혔습니다. 글을 직접 드래그해 복사하세요.');}a.remove();};
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,old);}else{old();}
 }
