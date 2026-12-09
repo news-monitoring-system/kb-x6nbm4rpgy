@@ -117,6 +117,7 @@ a.title:hover{color:var(--gold2)}
 .rep{margin-top:11px;background:rgba(16,24,41,.75);border:1px solid var(--line);border-left:2px solid var(--gold);border-radius:8px;padding:11px 13px;display:flex;gap:12px;align-items:flex-start}
 .rep .t{flex:1;color:#dfe4ee;white-space:pre-wrap;font-size:13.5px;line-height:1.6}
 .rep .k{font-size:11.5px;color:var(--gold);font-weight:700;display:block;margin-bottom:4px;letter-spacing:.3px}
+.rep.pp{margin-top:9px;border-left-color:#94a3b8}.rep.pp .k{color:#94a3b8;margin:6px 0 0}
 .copy{flex:none;border:1px solid rgba(201,162,74,.55);background:var(--gold-c);color:var(--gold2);border-radius:6px;padding:7px 12px;font-size:12.5px;font-weight:700;white-space:nowrap;transition:all .15s}
 .copy:hover{background:var(--gold);color:#0b1220}
 .copy.done{background:var(--good-c);border-color:rgba(10,172,35,.6);color:var(--good-t)}
@@ -238,6 +239,8 @@ var AVC=['#2b3a67','#3b4f8f','#155e75','#5b3a9b','#8a5a14','#8a2b5a','#1f6b3a','
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function linkify(s){return esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');}
+// 인사·부고 알림 글을 '[연합뉴스 부고]' 머리말 없이 한 건씩 나눈다 — 텔레그램 복사본과 같은 글 (12/9 운영자 '인사 부고 복사본')
+function peopleBlocks(t){var a=String(t||'').replace(/\r/g,'').split(/\n[ \t]*\n/).map(function(s){return s.trim();}).filter(Boolean);if(a.length>1&&/^\[연합뉴스[^\]\n]*\]$/.test(a[0]))a.shift();return a;}
 function pd(v){var m=/Date\((\d+),(\d+),(\d+),?(\d+)?,?(\d+)?,?(\d+)?\)/.exec(v||'');return m?new Date(+m[1],+m[2],+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0)):null;}
 function p2(x){return (x<10?'0':'')+x;}
 function hm(d){return p2(d.getHours())+':'+p2(d.getMinutes());}
@@ -352,13 +355,14 @@ function renderList(){
     var c=cls(r.grade), key=r.time.getTime()+r.title, news=kindOf(r)==='news', fresh=(Date.now()-r.time)<3600000;
     var badge=r.grade?'<span class="badge b-'+(c||'n')+'">'+esc(r.grade)+'</span>':'<span class="badge b-n">'+esc(r.kind)+'</span>';
     var title=r.link?'<a class="title" href="'+esc(r.link)+'" target="_blank" rel="noopener">'+esc(r.title)+'</a>':'<span class="title">'+esc(r.title)+'</span>';
-    var rep=r.rep?'<div class="rep"><div class="t"><span class="k">📋 상사 보고 멘트</span>'+esc(r.rep)+'</div><button class="copy" data-copy="'+esc(r.rep)+'">보고 문장 복사</button></div>':'';
+    var people=kindOf(r)==='people';
+    var rep=r.rep&&!people?'<div class="rep"><div class="t"><span class="k">📋 상사 보고 멘트</span>'+esc(r.rep)+'</div><button class="copy" data-copy="'+esc(r.rep)+'">보고 문장 복사</button></div>':'';
     var av=news?'<div class="av" style="background:'+avColor(r.src)+'">'+esc(avText(r.src))+'</div>':'<div class="av" style="background:#2a3040">'+(kindOf(r)==='people'?'人':'≡')+'</div>';
     html+='<div class="item '+c+(news?'':' compact')+'">'+av+'<div class="body">'
       +'<div class="meta">'+badge+(fresh?'<span class="new">NEW</span>':'')+'<span>'+hm(r.time)+' · '+ago(r.time)+'</span>'+(r.src?'<span>· '+esc(r.src)+'</span>':'')+'</div>'
       +title+rep
-      +(kindOf(r)==='people'  // 인사·부고는 접지 않고 늘 펼쳐 둔다 (12/9 운영자)
-        ?'<div class="full open">'+linkify(r.text)+'</div></div></div>'
+      +(people  // 인사·부고는 접지 않고 늘 펼쳐 두고(12/9 운영자), 한 건마다 '내용 복사' 단추
+        ?(function(bl){var cut=r.text.length>=3000;return bl.map(function(b,i){return '<div class="rep pp"><div class="t">'+esc(b)+(cut&&i===bl.length-1?'<span class="k">… 알림판 칸 길이 때문에 뒷부분이 잘렸습니다. 전체는 텔레그램 복사본에 있습니다.</span>':'')+'</div><button class="copy" data-copy="'+esc(b)+'" data-lb="내용 복사" data-msg="이 인사·부고 내용만 복사했습니다. 붙여넣기(Ctrl+V) 하세요.">내용 복사</button></div>';}).join('');})(peopleBlocks(r.text))+'</div></div>'
         :'<button class="more" data-open="'+esc(key)+'">'+(openSet[key]?'▲ 접기':(news?'▼ 판단·팩트체크·대응 전체 보기':'▼ 내용 보기'))+'</button>'
          +'<div class="full'+(openSet[key]?' open':'')+'">'+linkify(r.text)+'</div></div></div>');
   });
@@ -415,7 +419,8 @@ function drawChart(days){
 }
 function toast(t){var e=$('toast');e.textContent=t;e.className='toast show';clearTimeout(e._t);e._t=setTimeout(function(){e.className='toast';},1800);}
 function copyText(t,btn){
-  var ok=function(){btn.textContent='복사됨 ✓';btn.className='copy done';toast('보고 문장만 복사했습니다. 붙여넣기(Ctrl+V) 하세요.');setTimeout(function(){btn.textContent='보고 문장 복사';btn.className='copy';},1800);};
+  var lb=btn.getAttribute('data-lb')||'보고 문장 복사', msg=btn.getAttribute('data-msg')||'보고 문장만 복사했습니다. 붙여넣기(Ctrl+V) 하세요.';
+  var ok=function(){btn.textContent='복사됨 ✓';btn.className='copy done';toast(msg);setTimeout(function(){btn.textContent=lb;btn.className='copy';},1800);};
   var old=function(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){toast('복사가 막혔습니다. 글을 직접 드래그해 복사하세요.');}a.remove();};
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,old);}else{old();}
 }
