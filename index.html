@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>교보생명 언론 상황판</title>
-<style>
+<style id="css">
 :root{
   --bg:#0b1220; --s0:#101829; --s1:#121b2e; --s2:#151f34; --s3:#1e293b; --line:#2a3040; --line2:#353d50;
   --ink:#f1f5f9; --ink2:#a4abbe; --ink3:#707789;
@@ -37,6 +37,7 @@ a{color:inherit}
 .clock b{font-family:"Source Code Pro",Consolas,monospace;color:var(--ink);font-weight:600;font-size:13px}
 .btn{border:1px solid var(--line);background:rgba(30,41,59,.8);border-radius:6px;padding:6px 12px;font-size:12.5px;transition:all .15s}
 .btn:hover{border-color:rgba(201,162,74,.6);color:var(--gold)}
+.btn:disabled{opacity:.75;cursor:progress}
 main{max-width:1360px;margin:0 auto;padding:24px 28px 40px}
 .glass{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:var(--sh)}
 /* 오늘 상태 */
@@ -182,7 +183,7 @@ footer{color:var(--ink3);font-size:11.5px;text-align:center;padding:20px}
     <div class="grow"></div>
     <span class="live" id="live"><i></i><span id="liveTxt">실시간 관제</span></span>
     <div class="clock">현재 시각 <b id="now">--:--</b></div>
-    <button class="btn" id="reload">↻ 새로고침</button>
+    <button class="btn" id="reload" title="화면 전체를 최신으로 다시 받습니다">↻ 새로고침</button>
   </div>
 </header>
 <main>
@@ -230,7 +231,7 @@ footer{color:var(--ink3);font-size:11.5px;text-align:center;padding:20px}
   <footer>자료: 네이버 뉴스 검색 · 연합뉴스 인사·부고 · AI 판단은 초안이며 사실관계는 담당 부서 확인이 필요합니다.</footer>
 </main>
 <div class="toast" id="toast"></div>
-<script>
+<script id="app">
 (function(){
 var SHEET='10xmaVXCRaj45HU7vZxfkjAzcaVWqygnz1HdEpwiJE8Y', TAB='알림판';
 var rows=[], filter='all', q='', openSet={}, n=0, limit=60;
@@ -282,6 +283,7 @@ function load(){
   setTimeout(function(){if(!done){fail();}},20000);
   s.src='https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?tqx=out:json;responseHandler:'+cb+'&sheet='+encodeURIComponent(TAB)+'&_='+Date.now();
   document.body.appendChild(s);
+  checkNew();
 }
 var src='', fileAt='', fileSeen=0, FILE_HOW='이 PC가 1분마다 올리는 자료로 갱신 중 (회사망에서는 텔레그램보다 1~2분 늦을 수 있음)';
 function liveOn(t,how){$('live').className='live';$('live').title=how;$('liveTxt').textContent=(innerWidth<560?'실시간 ':'실시간 관제 · ')+hm(t);}
@@ -298,9 +300,12 @@ function parse(res,from){
     return {time:pd(v(0)),kind:v(1),grade:v(2),title:v(8)||v(3),src:v(4),rep:v(5),text:v(6),link:v(7)};
   }).filter(function(r){return r.time&&r.kind!=='시험';});
   rows.sort(function(a,b){return b.time-a.time;});
+  var newest=rows[0]?rows[0].time.getTime():0, fresh=topSeen?rows.filter(function(r){return r.time.getTime()>topSeen;}).length:0;
+  if(newest>topSeen)topSeen=newest;
   if(from==='live'){src='live';liveOn(new Date(),'구글 시트에서 바로 받는 중');}
   else{liveOn(new Date(fileSeen||Date.now()),FILE_HOW);}
   render();
+  afterParse(fresh);
 }
 
 function countOn(day,f){var a=day0(day).getTime(),b=addDay(day0(day),1).getTime();return rows.filter(function(r){var t=r.time.getTime();return t>=a&&t<b&&f(r);}).length;}
@@ -435,7 +440,7 @@ function drawChart(days){
   var hits=ch.querySelectorAll('.hit');hover(ch,hits,$('ctip'));
   [].forEach.call(hits,function(h){h.addEventListener('mouseenter',function(){h.setAttribute('fill','rgba(201,162,74,.07)');});h.addEventListener('mouseleave',function(){h.setAttribute('fill','transparent');});});
 }
-function toast(t){var e=$('toast');e.textContent=t;e.className='toast show';clearTimeout(e._t);e._t=setTimeout(function(){e.className='toast';},1800);}
+function toast(t,ms){var e=$('toast');e.textContent=t;e.className='toast show';clearTimeout(e._t);e._t=setTimeout(function(){e.className='toast';},ms||1800);}
 function copyText(t,btn){
   var lb=btn.getAttribute('data-lb')||'보고 문장 복사', msg=btn.getAttribute('data-msg')||'보고 문장만 복사했습니다. 붙여넣기(Ctrl+V) 하세요.';
   var ok=function(){btn.textContent='복사됨 ✓';btn.classList.add('done');toast(msg);setTimeout(function(){btn.textContent=lb;btn.classList.remove('done');},1800);};
@@ -443,6 +448,7 @@ function copyText(t,btn){
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,old);}else{old();}
 }
 document.addEventListener('click',function(e){
+  busy=Date.now();
   var b=e.target.closest('[data-f]');if(b){filter=b.getAttribute('data-f');limit=60;render();return;}
   var c=e.target.closest('[data-copy]');if(c){copyText(c.getAttribute('data-copy'),c);return;}
   var o=e.target.closest('[data-open]');if(o){var k=o.getAttribute('data-open');openSet[k]=!openSet[k];renderList();return;}
@@ -450,10 +456,58 @@ document.addEventListener('click',function(e){
   if(e.target.id==='moreList'){limit+=60;renderList();return;}
 });
 $('q').addEventListener('input',function(){q=this.value.trim().toLowerCase();limit=60;renderList();});
-$('reload').addEventListener('click',load);
+// 12/9 운영자 '새로고침을 하면 화면이 바뀌었으면 / 되는지 안 되는지 모르겠어 / 너가 보여주는 화면이랑 내가 보는 장면이 다르다':
+// 예전 '새로고침'은 기사 목록만 다시 받고 화면 자체(단추·문구)는 처음 연 옛것을 그대로 둬서, 고친 화면이 안 보였다.
+// 이제 단추는 화면 전체를 새로 받는다(주소 끝에 시각을 붙여 PC·회사망에 저장된 옛 화면을 건너뜀). 다시 열리면 안내를 띄운다.
+// 상황판을 고쳐 올리면 열어 둔 화면도 2분 안에 스스로 새 화면으로 바뀐다(보던 목록·검색·위치는 그대로).
+function nl(s){return String(s==null?'':s).replace(/\r/g,'');}
+function hsh(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0;}return String(h);}
+var APP=nl(($('app')||{}).textContent), CSS=nl(($('css')||{}).textContent), base=null, lastChk=0, busy=0, topSeen=0, bootAt=Date.now(), back=null;
+var canStore=(function(){try{sessionStorage.setItem('kbT','1');sessionStorage.removeItem('kbT');return true;}catch(e){return false;}})();
+if(canStore){try{back=JSON.parse(sessionStorage.getItem('kbBack')||'null');sessionStorage.removeItem('kbBack');}catch(e){}}
+if(/[?&](r|v)=\d/.test(location.search)&&window.history&&history.replaceState){try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}}
+function freshGo(why){
+  if(canStore){try{sessionStorage.setItem('kbBack',JSON.stringify({why:why,f:filter,q:$('q').value,y:Math.round(window.scrollY||0)}));}catch(e){}}
+  location.replace(location.pathname+'?r='+Date.now()+location.hash);
+}
+function afterParse(fresh){
+  if(back){
+    var b=back;back=null;
+    if(b.why==='auto'){
+      if(/^(all|news|c|w|g|people|other)$/.test(b.f||''))filter=b.f;
+      if(b.q){$('q').value=b.q;q=String(b.q).trim().toLowerCase();}
+      render();if(b.y)window.scrollTo(0,b.y);
+      toast('상황판이 새로 바뀌어 화면을 새로 받았습니다 · '+hm(new Date()),4000);
+    }else{toast('✓ 최신 화면으로 새로 고쳤습니다 · '+hm(new Date()),4000);}
+    return;
+  }
+  if(fresh&&Date.now()-bootAt>30000)toast('새 알림 '+fresh+'건이 들어왔습니다 · '+hm(new Date()),4000);
+}
+function checkNew(force){
+  if(!window.fetch||!/^https?:$/.test(location.protocol))return;
+  if(!force&&Date.now()-lastChk<110000)return;
+  lastChk=Date.now();
+  fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null;}).then(function(h){
+    if(!h)return;
+    h=nl(h);
+    var a=/<script id="app">([\s\S]*?)<\/script>/.exec(h), c=/<style id="css">([\s\S]*?)<\/style>/.exec(h);
+    if(!a)return;
+    var stale=base===null?(a[1]!==APP||!c||c[1]!==CSS):h!==base;
+    if(base===null)base=h;
+    if(!stale||!canStore)return;
+    var v=hsh(h), tried='';try{tried=sessionStorage.getItem('kbTried')||'';}catch(e){}
+    if(tried===v)return; // 이 판으로 한 번 바꿨는데도 다르면 되풀이하지 않는다
+    if(document.activeElement===$('q')||Date.now()-busy<15000){lastChk=0;return;} // 검색 입력·복사 직후면 다음 확인 때
+    try{sessionStorage.setItem('kbTried',v);}catch(e){}
+    freshGo('auto');
+  }).catch(function(){});
+}
+$('reload').addEventListener('click',function(){var b=this;b.disabled=true;b.textContent='새로 고치는 중…';freshGo('manual');setTimeout(function(){b.disabled=false;b.textContent='↻ 새로고침';},8000);});
 $('tblBtn').addEventListener('click',function(){var t=$('tbl');var on=t.style.display==='none';t.style.display=on?'block':'none';this.textContent=on?'표 닫기':'표로 보기';});
 tick();setInterval(tick,15000);
 load();setInterval(load,60000);
+setTimeout(function(){checkNew(true);},5000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden){load();checkNew(true);}});
 })();
 </script>
 </body>
