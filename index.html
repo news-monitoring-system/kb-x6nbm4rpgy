@@ -199,10 +199,84 @@ table.tb th:first-child,table.tb td:first-child{text-align:left}
 .toast.show{opacity:1;transform:translateX(-50%)}
 footer{color:var(--ink3);font-size:11.5px;text-align:center;padding:4px 0 0}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#2a3040;border-radius:5px;border:2px solid #0b1220}::-webkit-scrollbar-track{background:transparent}
+/* 12/10 리스크 분석 묶음 — 운영자의 클로드 대시보드 '교보생명 뉴스 레이더'의 리스크 분석을 옮김 (스티치 원본 모양: 유리 패널·카드·왼쪽 색 띠·아이콘) */
+.rnew{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;background:rgba(65,0,4,.92);border:1px solid rgba(220,60,61,.75);border-left:4px solid var(--crit);color:var(--crit-t);box-shadow:0 0 0 1px rgba(220,60,61,.2),var(--sh)}
+.rnew[hidden]{display:none}
+.rnew .rnb{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#fff;white-space:nowrap}
+.rnew .rnb i{width:10px;height:10px;border-radius:50%;background:var(--crit);animation:rkp 1.6s infinite}
+@keyframes rkp{0%{box-shadow:0 0 0 0 rgba(220,60,61,.8)}70%{box-shadow:0 0 0 9px rgba(220,60,61,0)}100%{box-shadow:0 0 0 0 rgba(220,60,61,0)}}
+.rnew .rnl{flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:18px}
+.rnew .rnl a{color:var(--crit-t);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rnew .rnl a:hover{color:#fff;text-decoration:underline}
+.rnew .rnl em{font-style:normal;font-family:var(--mono);color:#fff;margin-right:6px}
+.rnew .rna{display:flex;gap:8px}
+.rnx{border:1px solid rgba(255,179,174,.5);background:rgba(220,60,61,.25);color:#fff;border-radius:6px;padding:5px 12px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.rnx:hover{background:rgba(220,60,61,.5)}
+.rgroup{display:flex;flex-direction:column;gap:16px;min-width:0}
+.rgroup:empty{display:none}
+.rgroup.fold>section,.rgroup.fold>.rgrid{display:none}
+.grp{display:flex;align-items:center;gap:8px;color:var(--gold);margin-top:4px;min-width:0}
+.grp svg.i{width:18px;height:18px}
+.grp b{font-size:14px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.grp .gs{font-size:12px;font-weight:500;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.grp .ln{flex:1;height:1px;background:var(--line);min-width:12px}
+.gx{flex:none;border:1px solid var(--line);background:none;color:var(--ink2);font-size:12px;border-radius:4px;padding:2px 8px;font-weight:500}
+.gx:hover{color:var(--gold);border-color:rgba(201,162,74,.5)}
+.rgroup .ph h3 svg.i{color:var(--gold)}
+.rgroup .ph .u{white-space:normal;text-align:right}
+.rk6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rcat{display:flex;flex-direction:column;gap:7px;min-width:0;text-align:left;padding:12px 12px 10px;border-radius:10px;background:rgba(16,24,41,.8);border:1px solid var(--line);border-left:4px solid var(--line2);color:var(--ink);transition:transform .15s,border-color .15s}
+.rcat:hover{transform:translateY(-1px);border-color:var(--line2)}
+.rcat.c{border-left-color:var(--crit)} .rcat.w{border-left-color:var(--warn)} .rcat.z{opacity:.55}
+.rcat.on{border-color:rgba(201,162,74,.85);box-shadow:0 0 0 1px rgba(201,162,74,.45)}
+.rcat .rh{display:flex;align-items:center;gap:8px;min-width:0}
+.rcat .ri{width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center;background:var(--s3);color:var(--ink2)}
+.rcat.c .ri{background:var(--crit-c);color:var(--crit-t)} .rcat.w .ri{background:var(--warn-c);color:var(--warn-t)}
+.rcat .rn{flex:1;min-width:0;font-size:13px;line-height:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcat .rv{font-size:22px;line-height:26px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rcat .rv small{font-size:12px;color:var(--ink2);font-weight:400;margin-left:2px}
+.rbar{display:flex;height:6px;border-radius:99px;background:var(--s0);overflow:hidden}
+.rbar i{display:block;height:100%}
+.rcat .rs{display:flex;gap:10px;font-size:12px;line-height:16px;color:var(--ink2);font-family:var(--mono)}
+.rcat .rs span{display:inline-flex;align-items:center;gap:4px}
+.rcat .rs .dot{width:7px;height:7px}
+.rcat .rw{font-size:11.5px;line-height:16px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rmisc{align-self:flex-end;border:0;background:none;color:var(--ink2);font-size:12px;padding:0;font-weight:500}
+.rmisc:hover,.rmisc.on{color:var(--gold)}
+.isl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.iss{min-width:0;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:10px;background:rgba(16,24,41,.8);border:1px solid var(--line);border-left:4px solid var(--warn)}
+.iss.c{border-left-color:var(--crit)}
+.iss .ih{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
+.iss .iwhen{font-family:var(--mono);font-size:12px;color:var(--ink2)}
+.gt{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:2px 9px;font-size:12px;line-height:16px;font-weight:600;white-space:nowrap}
+.gt i{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+.gt.go{background:var(--crit-c);color:var(--crit-t);border:1px solid rgba(220,60,61,.6)}
+.gt.go i{animation:rkb 1.2s infinite}
+.gt.past{background:var(--s3);color:var(--ink2);border:1px solid var(--line)}
+@keyframes rkb{50%{opacity:.2}}
+.iss .it{font-size:14px;line-height:20px;font-weight:600;color:var(--ink);text-decoration:none;word-break:keep-all;overflow-wrap:anywhere}
+.iss a.it:hover{color:var(--gold)}
+.iss .im{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:12px;color:var(--ink2)}
+.iss .im b{color:var(--ink);font-family:var(--mono);font-weight:600}
+.iss .iw{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.iss .kw{font-size:12px;line-height:16px;color:var(--gold2);background:var(--gold-c);border:1px solid rgba(201,162,74,.35);border-radius:99px;padding:1px 8px}
+.ib{margin-left:auto;border:1px solid var(--line);background:none;color:var(--ink2);font-size:12px;border-radius:4px;padding:2px 8px;font-weight:500}
+.ib:hover,.ib.on{color:var(--gold);border-color:rgba(201,162,74,.6)}
+.tag.on{border-color:var(--gold);color:var(--gold2)}
+.rnote{margin:0;font-size:12px;line-height:17px;color:var(--ink3)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.rank.tight{gap:12px}
+.rank button.rb{display:flex;flex-direction:column;gap:6px;width:100%;border:0;background:none;padding:0;text-align:left;color:inherit}
+.rank button.rb:hover .nm,.rank button.rb.on .nm{color:var(--gold)}
+.rank .tr.two{display:flex}
+.rank .tr.two i{display:block;height:100%}
+.rank .ct b{font-weight:600;margin-left:6px}
+.rank .ct .cc{color:var(--crit-t)} .rank .ct .cw{color:var(--warn-t)}
 @media (max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:820px){.state{flex-direction:column;align-items:stretch}.state .lead{flex-direction:column;text-align:center}.sum .hd{justify-content:center}.tiers{flex-direction:row;width:100%}.tier{flex:1}.fbar{flex-direction:column;align-items:stretch}.sright{width:100%}.sbox{flex:1;width:auto}}
 @media (max-width:700px){.kpis{grid-template-columns:repeat(2,1fr);gap:10px}.kpi{padding:12px}.kpi .n{font-size:24px;line-height:30px}.kpi svg,.kpi .ft{display:none}.brand .sep,.brand #sub,.clock{display:none}}
 @media (max-width:560px){.ph{flex-wrap:wrap;row-gap:2px}.ph h3{font-size:14px}.bar1{padding:0 12px;gap:8px}.brand b{font-size:16px}.tools{gap:8px}.live{padding:3px 8px;font-size:11px}.hours{gap:2px}.hours div{height:22px}main{padding:16px 12px 30px;gap:16px}.state{padding:18px}.sum h2{font-size:16px;line-height:24px}.pad{padding:18px}.card{padding:16px;gap:12px}.ch{align-items:flex-start}.src{max-width:140px}.title{font-size:15.5px;line-height:22px}.quote{padding:12px}.quote .t{font-size:13.5px}.chip{padding:5px 11px}}
+@media (max-width:560px){.rk6{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rcat{padding:10px 10px 8px;gap:6px}.rcat .ri{width:24px;height:24px}.rcat .rv{font-size:18px;line-height:22px}.rcat .rs{gap:8px}.grp{flex-wrap:wrap;row-gap:4px}.grp .gs{order:9;flex-basis:100%;white-space:normal}.rnew{padding:10px 12px}.rnew .rnl{min-width:0;flex-basis:100%}.rgroup .ph .u{text-align:left}.iss{padding:12px}}
 </style>
 </head>
 <body>
@@ -217,6 +291,7 @@ footer{color:var(--ink3);font-size:11.5px;text-align:center;padding:4px 0 0}
   </div>
 </header>
 <main>
+  <div class="rnew" id="rnew" hidden aria-live="polite"></div>
   <section class="state glass" id="state" aria-label="오늘 경보 단계"><div class="sum"><h2>불러오는 중…</h2></div></section>
   <section class="kpis" id="kpis" aria-label="오늘 핵심 숫자"></section>
   <div class="grid">
@@ -226,6 +301,7 @@ footer{color:var(--ink3);font-size:11.5px;text-align:center;padding:4px 0 0}
         <div class="chartbox" id="hbox"><div class="hours" id="hours"></div><div class="tip" id="htip"></div></div>
         <div class="hlab"><span>00시</span><span>06시</span><span>12시</span><span>18시</span><span>23시</span></div>
       </section>
+      <div class="rgroup" id="risk" aria-label="리스크 분석"></div>
       <section class="fbar glass" aria-label="거르기와 검색">
         <div class="chips" id="chips" role="group" aria-label="등급 거르기"></div>
         <div class="sright"><div class="sbox"><input class="search" id="q" type="search" placeholder="제목, 매체명, 내용 검색..." aria-label="기사 검색"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div><span class="cnt" id="count"></span></div>
@@ -297,6 +373,9 @@ function kindOf(r){return r.kind.indexOf('연합뉴스')===0?'people':(r.kind===
 function ago(d){var m=Math.round((Date.now()-d)/60000);return m<1?'방금':m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전';}
 function avColor(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0;}return AVC[h%AVC.length];}
 function avText(s){s=(s||'').replace(/^www\./,'');return s.replace(/[^가-힣A-Za-z0-9]/g,'').slice(0,2).toUpperCase()||'·';}
+// 제목을 단어로 자른다 — '주요 키워드'와 리스크 분석(급증 단어·퍼지는 이슈)이 함께 쓴다
+var STOP={'교보생명':1,'교보':1,'생명':1,'보험':1,'보험사':1,'기자':1,'뉴스':1,'종합':1,'단독':1,'포토':1,'오늘':1,'올해':1,'위해':1,'관련':1,'통해':1,'대한':1,'위한':1,'있는':1,'없는':1,'이후':1,'나선다':1,'나서':1,'진행':1,'개최':1};
+function kwords(t){var seen={},out=[];(String(t||'').match(/[가-힣A-Za-z0-9]{2,}/g)||[]).forEach(function(w){w=w.replace(/(은|는|이|가|을|를|의|에|와|과|도|로|으로|에서|까지)$/,'');if(w.length<2||STOP[w]||/^\d+$/.test(w)||seen[w])return;seen[w]=1;out.push(w);});return out;}
 
 function tick(){var d=new Date();$('now').textContent=d.getFullYear()+'.'+p2(d.getMonth()+1)+'.'+p2(d.getDate())+' '+hm(d)+':'+p2(d.getSeconds());}
 function load(){
@@ -342,6 +421,8 @@ var F={all:function(r){return kindOf(r)==='news';},c:function(r){return cls(r.gr
 
 function render(){
   var today=day0(new Date()), yest=addDay(today,-1);
+  try{renderRisk(today);}catch(e){rkErr(e);}  // 12/10 리스크 분석 — 목록보다 먼저 계산해야 '분야:…' 거르기가 된다
+  try{redNew();}catch(e){rkErr(e);}
   lastTxt='마지막 알림 '+(rows[0]?fmt(rows[0].time)+' ('+ago(rows[0].time)+')':'-')+' · 누적 '+rows.length+'건';
   renderState(today);
   var K=[['all','오늘 기사','d-b','#c9a24a','#f1f5f9'],['c','대응 필요','d-c','#dc3c3d','#dc3c3d'],['w','확인 필요','d-w','#fbb315','#fbb315'],['g','단순 언급','d-g','#0aac23','#0aac23'],['people','인사·부고','d-n','#94a3b8','#f1f5f9']];
@@ -394,7 +475,7 @@ function pass(r){
   if((filter==='c'||filter==='w'||filter==='g')&&cls(r.grade)!==filter)return false;
   if(filter==='people'&&kindOf(r)!=='people')return false;
   if(filter==='other'&&kindOf(r)!=='other')return false;
-  if(q){var h=(r.title+' '+r.src+' '+r.text).toLowerCase();if(h.indexOf(q)<0)return false;}
+  if(q){if(rkHasQ(q)){if(!RK.q[q][rk(r)])return false;}else{var h=(r.title+' '+r.src+' '+r.text).toLowerCase();if(h.indexOf(q)<0)return false;}}
   return true;
 }
 // 12/9 운영자 '네 원본처럼': 스티치 원본처럼 알림 한 건마다 카드 — 왼쪽 색 띠, 머리줄(매체·등급·시각), 제목,
@@ -453,11 +534,10 @@ function renderSide(today){
   $('rcount').textContent=red.length?red.length+'건':'';
   $('red').innerHTML=red.length?red.map(function(r){return '<a href="'+esc(r.link||'#')+'" target="_blank" rel="noopener"><span class="rh"><span class="rs">'+esc(r.src||'-')+'</span><span class="rt">'+fmt(r.time)+'</span></span><p>'+esc(r.title)+'</p></a>';}).join(''):'<div class="ok">✓ 🔴 대응 필요 기사가 없습니다.</div>';
   var since=addDay(today,-6), m={}, kw={}, kg={};
-  var STOP={'교보생명':1,'교보':1,'생명':1,'보험':1,'보험사':1,'기자':1,'뉴스':1,'종합':1,'단독':1,'포토':1,'오늘':1,'올해':1,'위해':1,'관련':1,'통해':1,'대한':1,'위한':1,'있는':1,'없는':1,'이후':1,'나선다':1,'나서':1,'진행':1,'개최':1};
   rows.forEach(function(r){if(kindOf(r)==='news'&&r.time>=since){
     if(r.src){m[r.src]=(m[r.src]||0)+1;}
-    var g=cls(r.grade), seen={};
-    (r.title.match(/[가-힣A-Za-z0-9]{2,}/g)||[]).forEach(function(w){w=w.replace(/(은|는|이|가|을|를|의|에|와|과|도|로|으로|에서|까지)$/,'');if(w.length<2||STOP[w]||/^\d+$/.test(w)||seen[w])return;seen[w]=1;kw[w]=(kw[w]||0)+1;
+    var g=cls(r.grade);
+    kwords(r.title).forEach(function(w){kw[w]=(kw[w]||0)+1;
       if(g==='c'||(g==='w'&&kg[w]!=='c'))kg[w]=g;});
   }});
   // 원본처럼: 가장 많은 말은 금색, 대응·확인 기사에서 나온 말은 빨강·노랑 칸, 나머지는 회색
@@ -493,6 +573,233 @@ function drawChart(days){
   var hits=ch.querySelectorAll('.hit');hover(ch,hits,$('ctip'));
   [].forEach.call(hits,function(h){h.addEventListener('mouseenter',function(){h.setAttribute('fill','rgba(201,162,74,.07)');});h.addEventListener('mouseleave',function(){h.setAttribute('fill','transparent');});});
 }
+// ── 12/10 리스크 분석: 운영자의 클로드 대시보드 '교보생명 뉴스 레이더'의 '리스크 분석'을 상황판으로 옮김 ──
+// 레이더 기준을 따른다: 6대 리스크 분야와 단어(이름만 쉬운 말로 — 컴플라이언스→당국·제재, 운영·ICT→사고·보안, 소비자→소비자·민원),
+//   골든타임 = 첫 보도 뒤 2시간, 급증 = 2배 이상(또는 새로 나옴) 빨강·1.5배 이상 노랑, 논조 = 날짜별 쌓은 막대, 매체별 = 주의 기사 많은 순.
+// 레이더 단어만으로는 이 상황판의 확인·대응(🟡·🔴) 기사 절반이 어느 분야에도 안 들어가서(12/10 확인),
+//   신창재·지분·지급여력·금감원 같은 교보 맞춤 단어를 같은 분야에 더했다. 경쟁사 비교·인사·부고·수집 시각은 옮기지 않았다.
+// 새 부분은 모두 try/catch 안에서 돈다. 오류가 나도 기존 화면(경보 단계·목록·오른쪽 칸)은 그대로 나온다.
+var RK={q:{},base:null,fold:false,ttl:document.title};
+try{RK.fold=localStorage.getItem('kbRiskFold')==='1';}catch(e){}
+// [기호, 분야 이름, 제목·알림 이유·언급 문장·AI 판단 어디서든 찾는 단어, 제목·알림 이유·언급 문장에서만 찾는 약한 단어]
+var RCAT=[
+  ['o','평판·오너','갑질 구설 비판 논란 의혹 비난 도마 책임론 신창재 오너 승계 지분 지주사 지배구조 풋옵션 어피니티 어피너티',''],
+  ['r','당국·제재','제재 징계 과징금 과태료 검찰 압수수색 기소 고발 횡령 배임 위반 금감원 금융감독원 금융위 금융당국',''],
+  ['l','법적 분쟁','소송 분쟁 중재 풋옵션 손해배상 가처분 어피니티 어피너티',''],
+  ['p','소비자·민원','민원 불완전판매 부지급 지급거절 분쟁조정 소비자불만 보험금','피해'],
+  ['s','사고·보안','해킹 유출 먹통 보안사고 전산장애 장애 사고','오류'],
+  ['f','경영·재무','경영권 적자 부실 구조조정 파업 희망퇴직 노조 K-ICS 킥스 지급여력 순이익 실적 자본','손실 감소 하락 악화 마이너스']
+];
+// 퍼지는 이슈를 묶을 때 빼는 흔한 말(머리말·업계 이름)
+var RX={'금융':1,'보험업계':1,'업계':1,'생보':1,'손보':1,'생보사':1,'손보사':1,'보험사들':1,'소식':1,'브리핑':1,'뉴스브리핑':1,'풍향계':1,'주요':1,'주요기사':1,'아침':1};
+var RIC={
+  radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l5-5"/>',
+  six:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+  o:'<circle cx="12" cy="8" r="4"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/>',
+  r:'<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8"/><path d="M3 21h18"/>',
+  l:'<path d="M12 4v16"/><path d="M8 20h8"/><path d="M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/>',
+  p:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M12 8v4M12 15.5h.01"/>',
+  s:'<path d="M12 3l8 3v6c0 4.6-3.4 8-8 9-4.6-1-8-4.4-8-9V6z"/><path d="M12 8v4M12 15.5h.01"/>',
+  f:'<path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/>',
+  wave:'<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/>',
+  up:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  bars:'<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',
+  paper:'<path d="M4 5h12v14H6a2 2 0 0 1-2-2z"/><path d="M16 9h4v8a2 2 0 0 1-2 2h-2"/><path d="M7.5 9h5M7.5 13h5"/>'
+};
+function rkErr(e){try{console.warn('리스크 분석 오류 (기존 화면은 그대로):',e);}catch(x){}}
+function rk(r){return r.time.getTime()+'|'+r.title+'|'+r.src;}
+function rkSet(L){var o={};L.forEach(function(r){o[rk(r)]=1;});return o;}
+function rkHasQ(s){return !!s&&Object.prototype.hasOwnProperty.call(RK.q,s);}
+function rkIc(p){return '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
+function rkNorm(s){return String(s==null?'':s).toLowerCase().replace(/\s+/g,'').replace(/금융위기|장애인/g,'');}
+function rkFx(x){return x>=10?String(Math.round(x)):String(Math.round(x*10)/10);}
+// 분야를 가를 글: 제목 + 알림 첫 줄의 이유 단어 + [교보생명 언급] 기사 문장
+//   (+ AI가 쓴 [판단]·[교보생명 관련] 글 중 '없다·않다·아니다'가 없는 문장 — "지배구조 서술은 없습니다" 같은 말에 걸리지 않게)
+function rkText(r){
+  var t=String(r.text||'').replace(/\r/g,''), m=/\n(?:🟢|🟡|🔴) [^\n(]*\(([^)\n]+)\)/.exec(t), s=/\n\[교보생명 언급\]\n((?:· [^\n]*(?:\n|$))+)/.exec(t);
+  var head=rkNorm(r.title+' '+(m?m[1]:'')+' '+(s?s[1]:'')), j=/\[판단\][ \t]*([^\n]*)/.exec(t), a=/\[교보생명 관련\][ \t]*\n?([\s\S]*?)(?:\n[ \t]*\n|$)/.exec(t);
+  var ai=((j?j[1]:'')+'. '+(a?a[1]:'')).split(/[.?!](?:\s+|$)/).filter(function(x){return x&&!/없|않|아니|아닌|아닙|아님|무관|별개/.test(x);}).join(' ');
+  return {head:head,all:head+rkNorm(ai)};
+}
+// 기사가 실제로 나온 시각: 알림 글의 '매체 · 12/10 06:00' 줄 (없으면 알림 시각)
+function pubOf(r){
+  var m=/\n[^\n]* · (\d{1,2})\/(\d{1,2}) (\d{1,2}):(\d{2})[ \t]*(?=\n|$)/.exec(String(r.text||'').replace(/\r/g,''));
+  if(!m)return r.time;
+  var d=new Date(r.time.getFullYear(),+m[1]-1,+m[2],+m[3],+m[4]);
+  if(d.getTime()-r.time.getTime()>2*864e5)d.setFullYear(d.getFullYear()-1);
+  return d;
+}
+// 퍼지는 이슈: 제목 핵심 단어를 2개 이상 함께 쓰는 기사끼리 이어 묶고, 2건 이상이면서 확인·대응 기사가 든 묶음만 남긴다
+function rkIssues(L){
+  var T=L.map(function(r){var o={};kwords(r.title).forEach(function(w){if(!RX[w])o[w]=1;});return o;}), P=L.map(function(r,i){return i;});
+  var root=function(i){while(P[i]!==i){P[i]=P[P[i]];i=P[i];}return i;};
+  for(var i=0;i<L.length;i++){for(var j=i+1;j<L.length;j++){var n=0;for(var w in T[i]){if(T[j][w])n++;}if(n>=2)P[root(i)]=root(j);}}
+  var G={}, out=[];
+  L.forEach(function(r,i){var k=root(i);(G[k]=G[k]||[]).push(i);});
+  Object.keys(G).forEach(function(k){
+    var ids=G[k];if(ids.length<2)return;
+    var b={L:[],c:0,w:0,g:0,ns:0,first:null,fr:null,words:[]}, src={}, df={};
+    ids.forEach(function(i){
+      var r=L[i], x=cls(r.grade), p=pubOf(r);
+      b.L.push(r);if(x==='c')b.c++;else if(x==='w')b.w++;else b.g++;
+      if(!src[r.src]){src[r.src]=1;b.ns++;}
+      if(!b.first||p<b.first){b.first=p;b.fr=r;}
+      for(var w2 in T[i])df[w2]=(df[w2]||0)+1;
+    });
+    if(!b.c&&!b.w)return;
+    b.words=Object.keys(df).filter(function(x){return df[x]>=2;}).sort(function(a,c){return df[c]-df[a]||c.length-a.length;}).slice(0,3);
+    out.push(b);
+  });
+  return out.sort(function(a,b){return b.L.length-a.L.length||b.c-a.c||b.first-a.first;});
+}
+function issCard(b,now,on){
+  var el=now-b.first.getTime(), go=el<72e5, left=Math.min(120,Math.max(1,Math.ceil((72e5-el)/6e4))), r=b.fr;
+  var lt=left>=60?Math.floor(left/60)+'시간 '+(left%60)+'분':left+'분';
+  var ft=day0(b.first).getTime()===day0(new Date(now)).getTime()?hm(b.first):fmt(b.first);
+  return '<article class="iss '+(b.c?'c':'w')+'"><div class="ih">'+(go?'<span class="gt go"><i></i>골든타임 안 · '+lt+' 남음</span>':'<span class="gt past"><i></i>골든타임 지남</span>')
+    +'<span class="iwhen">첫 보도 '+ft+' · '+esc(r.src||'-')+' · '+ago(b.first)+'</span></div>'
+    +(r.link?'<a class="it" href="'+esc(r.link)+'" target="_blank" rel="noopener">'+esc(r.title)+'</a>':'<span class="it">'+esc(r.title)+'</span>')
+    +'<div class="im"><span>기사 <b>'+b.L.length+'</b>건</span><span>매체 <b>'+b.ns+'</b>곳</span>'+(b.c?'<span class="badge b-c"><i></i>대응 '+b.c+'</span>':'')+(b.w?'<span class="badge b-w"><i></i>확인 '+b.w+'</span>':'')+(b.g?'<span class="badge b-g"><i></i>단순 '+b.g+'</span>':'')+'</div>'
+    +'<div class="iw">'+b.words.map(function(w){return '<span class="kw">'+esc(w)+'</span>';}).join('')+'<button type="button" class="ib'+(on(b.k)?' on':'')+'" data-q="'+esc(b.k)+'" data-tg="1">이 묶음 '+b.L.length+'건 보기</button></div></article>';
+}
+// 7일 논조 흐름: 오른쪽 '최근 7일 등급별 추이'와 같은 그림 방식, 아래부터 대응·확인·단순
+function toneSvg(TD){
+  var W=340,H=168,pl=6,pr=6,pb=24,pt=20,iw=W-pl-pr,ih=H-pb-pt,tot=function(o){return o.c+o.w+o.g;};
+  var mx=Math.max(1,Math.max.apply(null,TD.map(tot))), bw=Math.min(26,iw/7*.55);
+  var s='<svg width="100%" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="최근 7일 날짜별 대응·확인·단순 기사 수">';
+  s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+(pt+ih+.5)+'" y2="'+(pt+ih+.5)+'" stroke="#2a3040"/>';
+  TD.forEach(function(o,i){
+    var cx=pl+iw/7*(i+.5), x=cx-bw/2, t=tot(o), bh=t?Math.max(6,t/mx*ih):0, y0=pt+ih-bh, isT=i===TD.length-1, lb=p2(o.d.getMonth()+1)+'/'+p2(o.d.getDate()), yb=pt+ih;
+    if(t){
+      s+='<clipPath id="rkc'+i+'"><rect x="'+x.toFixed(1)+'" y="'+y0.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="3"/></clipPath><g clip-path="url(#rkc'+i+')">';
+      [['#dc3c3d',o.c],['#fbb315',o.w],['#0aac23',o.g]].forEach(function(sg){if(!sg[1])return;var h=sg[1]/t*bh;s+='<rect x="'+x.toFixed(1)+'" y="'+(yb-h).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+sg[0]+'"/>';yb-=h;});
+      s+='</g>';
+      if(isT)s+='<rect x="'+(x-1.5).toFixed(1)+'" y="'+(y0-1.5).toFixed(1)+'" width="'+(bw+3).toFixed(1)+'" height="'+(bh+3).toFixed(1)+'" rx="4" fill="none" stroke="#c9a24a" stroke-width="1"/>';
+      s+='<text x="'+cx.toFixed(1)+'" y="'+(y0-6).toFixed(1)+'" font-size="11" fill="'+(isT?'#c9a24a':'#a4abbe')+'" text-anchor="middle" font-family="Source Code Pro,Consolas,monospace" font-weight="500">'+t+'</text>';
+    }
+    s+='<text x="'+cx.toFixed(1)+'" y="'+(H-6)+'" font-size="11" fill="'+(isT?'#c9a24a':'#a4abbe')+'" text-anchor="middle" font-family="Source Code Pro,Consolas,monospace">'+(isT?'오늘':lb)+'</text>';
+    s+='<rect class="hit" x="'+(pl+iw/7*i).toFixed(1)+'" y="'+pt+'" width="'+(iw/7).toFixed(1)+'" height="'+ih+'" fill="transparent" data-t="'+lb+' ('+DN[o.d.getDay()]+') · 대응 '+o.c+' · 확인 '+o.w+' · 단순 '+o.g+'"/>';
+  });
+  return s+'</svg>';
+}
+function renderRisk(today){
+  var box=$('risk');if(!box)return;
+  var now=Date.now(), since=addDay(today,-6).getTime(), Q={}, seen={}, news=[];
+  // 같은 기사에 알림이 두 번 온 것은 한 번만 센다 (새 알림을 남김)
+  rows.forEach(function(r){if(kindOf(r)!=='news')return;var k=r.link||(r.title+'|'+r.src);if(seen[k])return;seen[k]=1;news.push(r);});
+  var bad=news.filter(function(r){var c=cls(r.grade);return (c==='c'||c==='w')&&r.time.getTime()>=since;});
+  // 1) 리스크 6분야: 최근 7일 확인·대응 기사를 분야 단어로 가른다 (한 기사가 여러 분야면 각각 셈 — 레이더와 같음)
+  var cats=RCAT.map(function(a){return {id:a[0],nm:a[1],S:a[2].split(' '),W:a[3]?a[3].split(' '):[],c:0,w:0,L:[],hit:{}};}), other=[];
+  bad.forEach(function(r){
+    var m=rkText(r), red=cls(r.grade)==='c', any=false;
+    cats.forEach(function(c){
+      var h=c.S.filter(function(w){return m.all.indexOf(w.toLowerCase())>=0;}).concat(c.W.filter(function(w){return m.head.indexOf(w.toLowerCase())>=0;}));
+      if(!h.length)return;
+      any=true;c.L.push(r);if(red)c.c++;else c.w++;
+      h.forEach(function(w){c.hit[w]=(c.hit[w]||0)+1;});
+    });
+    if(!any)other.push(r);
+  });
+  cats.forEach(function(c){Q[('분야:'+c.nm).toLowerCase()]=rkSet(c.L);});
+  Q['분야:그 밖']=rkSet(other);
+  // 2) 퍼지는 이슈와 골든타임 (최근 24시간)
+  var iss=rkIssues(news.filter(function(r){return now-r.time.getTime()<864e5;}));
+  iss.forEach(function(b,i){b.k='이슈:'+b.words.join('·');if(Q[b.k.toLowerCase()])b.k+=' ('+(i+1)+')';Q[b.k.toLowerCase()]=rkSet(b.L);});
+  // 3) 급증 단어: 오늘 제목에 3번 이상 나온 단어를 앞 6일 하루 평균과 비교 ('주요 키워드'와 같은 단어 자르기)
+  var SC={}, SU=[];
+  news.forEach(function(r){var di=Math.round((day0(r.time).getTime()-today.getTime())/864e5);if(di<-6||di>0)return;kwords(r.title).forEach(function(w){(SC[w]=SC[w]||[0,0,0,0,0,0,0])[di+6]++;});});
+  Object.keys(SC).forEach(function(w){var a=SC[w], avg=(a[0]+a[1]+a[2]+a[3]+a[4]+a[5])/6;if(a[6]>=3)SU.push({w:w,t:a[6],avg:avg,x:avg?a[6]/avg:null});});
+  SU.sort(function(a,b){return (b.x===null?1e9:b.x)-(a.x===null?1e9:a.x)||b.t-a.t;});
+  // 4) 7일 논조 흐름 (인사·부고 뺌)
+  var TD=[];
+  for(var k=6;k>=0;k--){(function(d){var a=d.getTime(), e=addDay(d,1).getTime(), o={d:d,c:0,w:0,g:0};news.forEach(function(r){var t=r.time.getTime(), x=cls(r.grade);if(t>=a&&t<e&&x)o[x]++;});TD.push(o);})(addDay(today,-k));}
+  // 5) 매체별 주의 기사 (최근 7일 확인·대응)
+  var OM={}, OL=[];
+  bad.forEach(function(r){var s=r.src||'-', o=OM[s];if(!o){o=OM[s]={s:s,c:0,w:0,L:[],t:0};OL.push(o);}if(cls(r.grade)==='c')o.c++;else o.w++;o.L.push(r);o.t=Math.max(o.t,r.time.getTime());});
+  OL.sort(function(a,b){return (b.c+b.w)-(a.c+a.w)||b.c-a.c||b.t-a.t;});
+  OL.forEach(function(o){Q[('매체:'+o.s).toLowerCase()]=rkSet(o.L);});
+  OL=OL.slice(0,8);
+  // 보고 있던 묶음이 새 자료에서 빠져도(24시간 지남 등) 보던 목록이 갑자기 비지 않게 그대로 둔다
+  if(q&&!Object.prototype.hasOwnProperty.call(Q,q)&&rkHasQ(q))Q[q]=RK.q[q];
+  RK.q=Q;
+  // ── 그리기 ──
+  var on=function(x){return !!q&&q===String(x).toLowerCase();}, maxc=1, best=null;
+  cats.forEach(function(c){var n=c.c+c.w;if(n>maxc)maxc=n;if(n&&(!best||n>best.c+best.w))best=c;});
+  var sum=bad.length?'최근 7일 확인·대응 '+bad.length+'건'+(best?' · 가장 많은 분야 '+best.nm+' '+(best.c+best.w)+'건':'')+' · 퍼지는 이슈 '+iss.length+'묶음':'최근 7일 확인·대응 기사 없음';
+  var h='<div class="grp">'+rkIc(RIC.radar)+'<b>리스크 분석</b><span class="gs">'+esc(sum)+'</span><i class="ln"></i><button type="button" class="gx" id="rkFold" aria-expanded="'+(RK.fold?'false':'true')+'">'+(RK.fold?'펼치기 ▼':'접기 ▲')+'</button></div>';
+  h+='<section class="panel glass pad" aria-label="리스크 6분야"><div class="ph"><h3>'+rkIc(RIC.six)+'리스크 6분야</h3><span class="u">최근 7일 확인·대응 기사 · 누르면 아래 목록을 거릅니다</span></div><div class="rk6">';
+  cats.forEach(function(c){
+    var n=c.c+c.w, k2='분야:'+c.nm, ws=Object.keys(c.hit).sort(function(a,b){return c.hit[b]-c.hit[a];}).slice(0,3).join(' · ');
+    h+='<button type="button" class="rcat '+(c.c?'c':c.w?'w':'z')+(on(k2)?' on':'')+'" data-q="'+esc(k2)+'" data-tg="1" title="'+esc(c.nm+' 단어: '+c.S.concat(c.W).join(', '))+'">'
+      +'<span class="rh"><span class="ri">'+rkIc(RIC[c.id])+'</span><span class="rn">'+esc(c.nm)+'</span><span class="rv">'+n+'<small>건</small></span></span>'
+      +'<span class="rbar"><i style="width:'+(c.c/maxc*100).toFixed(1)+'%;background:var(--crit)"></i><i style="width:'+(c.w/maxc*100).toFixed(1)+'%;background:var(--warn)"></i></span>'
+      +'<span class="rs"><span><i class="dot d-c"></i>대응 '+c.c+'</span><span><i class="dot d-w"></i>확인 '+c.w+'</span></span>'
+      +'<span class="rw">'+(ws?esc(ws):'최근 7일 해당 기사 없음')+'</span></button>';
+  });
+  h+='</div>'+(other.length?'<button type="button" class="rmisc'+(on('분야:그 밖')?' on':'')+'" data-q="분야:그 밖" data-tg="1">어느 분야에도 안 들어간 확인·대응 기사 '+other.length+'건 보기 ›</button>':'')+'</section>';
+  h+='<section class="panel glass pad" aria-label="퍼지는 이슈와 골든타임"><div class="ph"><h3>'+rkIc(RIC.wave)+'퍼지는 이슈와 골든타임</h3><span class="u">최근 24시간 · 골든타임 = 첫 보도 뒤 2시간</span></div>'
+    +(iss.length?'<div class="isl">'+iss.slice(0,4).map(function(b){return issCard(b,now,on);}).join('')+'</div>':'<div class="ok">✓ 최근 24시간 동안 함께 퍼지는 확인·대응 기사 묶음이 없습니다.</div>')+'</section>';
+  h+='<section class="panel glass pad" aria-label="급증 단어"><div class="ph"><h3>'+rkIc(RIC.up)+'급증 단어</h3><span class="u">오늘 3번 이상 · 앞 6일 하루 평균과 비교</span></div>'
+    +(SU.length?'<div class="tags">'+SU.slice(0,10).map(function(s){var hot=s.x===null||s.x>=2, mid=!hot&&s.x>=1.5;
+        return '<button type="button" class="tag'+(hot?' tc':mid?' tw':'')+(on(s.w)?' on':'')+'" data-q="'+esc(s.w)+'" data-tg="1" title="'+esc('오늘 '+s.t+'건 · 앞 6일 하루 평균 '+(Math.round(s.avg*10)/10)+'건'+(s.x===null?' (앞 6일에는 없던 단어)':''))+'">'+esc(s.w)+'<small>'+s.t+'건 · '+(s.x===null?'새로':rkFx(s.x)+'배')+'</small></button>';}).join('')
+      +'</div><p class="rnote">빨강: 2배 이상 늘었거나 새로 나온 단어 · 노랑: 1.5배 이상 · 누르면 아래 목록에서 검색</p>'
+      :'<span class="cnt">오늘 3번 이상 나온 단어가 아직 없습니다.</span>')+'</section>';
+  var tT=TD[6], tn=tT.c+tT.w+tT.g, pn=0, pb=0;
+  for(var i=0;i<6;i++){pn+=TD[i].c+TD[i].w+TD[i].g;pb+=TD[i].c+TD[i].w;}
+  var tnote=(tn?'오늘 확인·대응 비율 '+Math.round((tT.c+tT.w)/tn*100)+'% ('+tn+'건 중 '+(tT.c+tT.w)+'건)':'오늘 기사가 아직 없습니다')+(pn?' · 앞 6일 평균 '+Math.round(pb/pn*100)+'%':'');
+  var omax=OL.length?Math.max(1,OL[0].c+OL[0].w):1;
+  h+='<div class="rgrid"><section class="panel glass pad" aria-label="7일 논조 흐름"><div class="ph"><h3>'+rkIc(RIC.bars)+'7일 논조 흐름</h3><span class="u">인사·부고 빼고 · 단위: 건</span></div>'
+    +'<div class="chartbox" id="rkTone">'+toneSvg(TD)+'<div class="tip" id="rkTip"></div></div>'
+    +'<div class="legend"><span><i style="background:#dc3c3d"></i>대응</span><span><i style="background:#fbb315"></i>확인</span><span><i style="background:#0aac23"></i>단순</span></div>'
+    +'<p class="rnote">'+esc(tnote)+'</p></section>'
+    +'<section class="panel glass pad" aria-label="매체별 주의 기사"><div class="ph"><h3>'+rkIc(RIC.paper)+'매체별 주의 기사</h3><span class="u">최근 7일 확인·대응</span></div>'
+    +(OL.length?'<ol class="rank tight">'+OL.map(function(o,n){var k3='매체:'+o.s;
+        return '<li><button type="button" class="rb'+(on(k3)?' on':'')+'" data-q="'+esc(k3)+'" data-tg="1" title="누르면 아래 목록에 이 매체의 확인·대응 기사만 보입니다"><span class="rr"><span class="rl"><span class="no">'+(n+1)+'</span><span class="nm">'+esc(o.s)+'</span></span><span class="ct">'+(o.c?'<b class="cc">대응 '+o.c+'</b>':'')+(o.w?'<b class="cw">확인 '+o.w+'</b>':'')+'</span></span>'
+          +'<span class="tr two"><i style="width:'+(o.c/omax*100).toFixed(1)+'%;background:var(--crit)"></i><i style="width:'+(o.w/omax*100).toFixed(1)+'%;background:var(--warn)"></i></span></button></li>';}).join('')+'</ol>'
+      :'<div class="ok">✓ 최근 7일 확인·대응 기사가 없습니다.</div>')
+    +'</section></div>';
+  box.className='rgroup'+(RK.fold?' fold':'');
+  box.innerHTML=h;
+  var tb=$('rkTone');
+  if(tb){var hs=tb.querySelectorAll('.hit');hover(tb,hs,$('rkTip'));[].forEach.call(hs,function(x){x.addEventListener('mouseenter',function(){x.setAttribute('fill','rgba(201,162,74,.07)');});x.addEventListener('mouseleave',function(){x.setAttribute('fill','transparent');});});}
+}
+// 검색칸을 직접 고치면 눌린 표시(금색 테두리)도 맞춘다
+function rkMark(){
+  var b=$('risk'), v=String($('q').value||'').trim().toLowerCase();if(!b)return;
+  [].forEach.call(b.querySelectorAll('[data-q]'),function(x){x.classList.toggle('on',!!v&&v===String(x.getAttribute('data-q')).toLowerCase());});
+}
+// 화면을 연 뒤 새로 들어온 🔴 대응 필요 기사: 맨 위 빨간 띠로 알리고 '확인'을 누를 때까지 남긴다
+// (기준 시각은 이 창의 sessionStorage 에 둬서 새로고침·자동 반영 뒤에도 띠가 그대로 남는다)
+function rkSave(){if(canStore){try{sessionStorage.setItem('kbRed',String(RK.base));}catch(e){}}}
+function redNew(){
+  var el=$('rnew');if(!el||!rows.length)return;
+  if(RK.base===null){var s=null;if(canStore){try{s=sessionStorage.getItem('kbRed');}catch(e){}}RK.base=(s&&!isNaN(+s))?+s:rows[0].time.getTime();rkSave();}
+  var seen={}, L=rows.filter(function(r){if(kindOf(r)!=='news'||cls(r.grade)!=='c'||r.time.getTime()<=RK.base)return false;var k=r.link||r.title;if(seen[k])return false;seen[k]=1;return true;});
+  try{document.title=(L.length?'('+L.length+') ':'')+RK.ttl;}catch(e){}
+  if(!L.length){el.hidden=true;el.innerHTML='';return;}
+  el.innerHTML='<span class="rnb"><i></i>새 대응 필요 기사 '+L.length+'건</span><span class="rnl">'+L.slice(0,3).map(function(r){return '<a href="'+esc(r.link||'#')+'" target="_blank" rel="noopener"><em>'+hm(r.time)+'</em>'+esc(r.title)+'</a>';}).join('')+(L.length>3?'<span>그 밖 '+(L.length-3)+'건</span>':'')+'</span>'
+    +'<span class="rna"><button type="button" class="rnx" data-rn="go">목록에서 보기</button><button type="button" class="rnx" data-rn="ok">확인하고 닫기</button></span>';
+  el.hidden=false;
+}
+(function(){
+  var rn=$('rnew');
+  if(rn)rn.addEventListener('click',function(e){
+    var b=e.target.closest('[data-rn]');if(!b)return;
+    try{
+      var mx=RK.base||0;rows.forEach(function(r){var t=r.time.getTime();if(t>mx)mx=t;});RK.base=mx;rkSave();
+      if(b.getAttribute('data-rn')==='go'){filter='c';q='';$('q').value='';limit=60;render();$('q').scrollIntoView({behavior:'smooth',block:'center'});}
+      else{redNew();}
+    }catch(err){rkErr(err);}
+  });
+  var rb=$('risk');
+  if(rb)rb.addEventListener('click',function(e){
+    if(!e.target.closest('#rkFold'))return;
+    RK.fold=!RK.fold;try{localStorage.setItem('kbRiskFold',RK.fold?'1':'');}catch(err){}
+    rb.className='rgroup'+(RK.fold?' fold':'');
+    var f=$('rkFold');if(f){f.textContent=RK.fold?'펼치기 ▼':'접기 ▲';f.setAttribute('aria-expanded',RK.fold?'false':'true');}
+  });
+  $('q').addEventListener('input',function(){try{rkMark();}catch(err){}});
+})();
 function toast(t,ms){var e=$('toast');e.textContent=t;e.className='toast show';clearTimeout(e._t);e._t=setTimeout(function(){e.className='toast';},ms||1800);}
 function copyText(t,btn){
   var lb=btn.getAttribute('data-lb')||'보고 문장 복사', msg=btn.getAttribute('data-msg')||'보고 문장만 복사했습니다. 붙여넣기(Ctrl+V) 하세요.', L=btn.querySelector('.cl')||btn;
@@ -505,7 +812,7 @@ document.addEventListener('click',function(e){
   var b=e.target.closest('[data-f]');if(b){filter=b.getAttribute('data-f');limit=60;render();return;}
   var c=e.target.closest('[data-copy]');if(c){copyText(c.getAttribute('data-copy'),c);return;}
   var o=e.target.closest('[data-open]');if(o){var k=o.getAttribute('data-open');openSet[k]=!openSet[k];renderList();return;}
-  var g=e.target.closest('[data-q]');if(g){$('q').value=g.getAttribute('data-q');q=$('q').value.toLowerCase();filter='all';render();$('q').scrollIntoView({behavior:'smooth',block:'center'});return;}
+  var g=e.target.closest('[data-q]');if(g){var nv=g.getAttribute('data-q'), off=g.hasAttribute('data-tg')&&nv.toLowerCase()===q;$('q').value=off?'':nv;q=$('q').value.toLowerCase();filter='all';render();if(!off)$('q').scrollIntoView({behavior:'smooth',block:'center'});return;}
   if(e.target.id==='moreList'){limit+=60;renderList();return;}
 });
 $('q').addEventListener('input',function(){q=this.value.trim().toLowerCase();limit=60;renderList();});
