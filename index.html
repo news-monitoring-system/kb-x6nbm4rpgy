@@ -214,12 +214,15 @@ footer{color:var(--ink3);font-size:11.5px;text-align:center;padding:4px 0 0}
 .rnx:hover{background:rgba(220,60,61,.5)}
 .rgroup{display:flex;flex-direction:column;gap:16px;min-width:0}
 .rgroup:empty{display:none}
-.rgroup.fold>section,.rgroup.fold>.rgrid{display:none}
-.grp{display:flex;align-items:center;gap:8px;color:var(--gold);margin-top:4px;min-width:0}
+.rgroup.fold>section{display:none}
+.grp{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;color:var(--gold);margin-top:4px;min-width:0}
 .grp svg.i{width:18px;height:18px}
 .grp b{font-size:14px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
-.grp .gs{font-size:12px;font-weight:500;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.grp .gs{order:9;flex-basis:100%;min-width:0;padding-left:26px;font-size:12px;line-height:18px;font-weight:500;color:var(--ink2)}
+.grp .gs>span{white-space:nowrap}
 .grp .ln{flex:1;height:1px;background:var(--line);min-width:12px}
+.grp .tmp{display:inline-flex;align-items:center;gap:4px;padding:1px 9px 1px 7px;border-radius:99px;font-size:11.5px;line-height:17px;font-weight:600;white-space:nowrap;color:var(--warn-t);background:var(--warn-c);border:1px solid rgba(251,179,21,.45);cursor:help}
+.grp .tmp svg.i{width:12px;height:12px}
 .gx{flex:none;border:1px solid var(--line);background:none;color:var(--ink2);font-size:12px;border-radius:4px;padding:2px 8px;font-weight:500}
 .gx:hover{color:var(--gold);border-color:rgba(201,162,74,.5)}
 .rgroup .ph h3 svg.i{color:var(--gold)}
@@ -264,8 +267,8 @@ footer{color:var(--ink3);font-size:11.5px;text-align:center;padding:4px 0 0}
 .ib:hover,.ib.on{color:var(--gold);border-color:rgba(201,162,74,.6)}
 .tag.on{border-color:var(--gold);color:var(--gold2)}
 .rnote{margin:0;font-size:12px;line-height:17px;color:var(--ink3)}
-.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
 .rank.tight{gap:12px}
+.rank.tight.cols{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows,4),auto);grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
 .rank button.rb{display:flex;flex-direction:column;gap:6px;width:100%;border:0;background:none;padding:0;text-align:left;color:inherit}
 .rank button.rb:hover .nm,.rank button.rb.on .nm{color:var(--gold)}
 .rank .tr.two{display:flex}
@@ -276,7 +279,7 @@ footer{color:var(--ink3);font-size:11.5px;text-align:center;padding:4px 0 0}
 @media (max-width:820px){.state{flex-direction:column;align-items:stretch}.state .lead{flex-direction:column;text-align:center}.sum .hd{justify-content:center}.tiers{flex-direction:row;width:100%}.tier{flex:1}.fbar{flex-direction:column;align-items:stretch}.sright{width:100%}.sbox{flex:1;width:auto}}
 @media (max-width:700px){.kpis{grid-template-columns:repeat(2,1fr);gap:10px}.kpi{padding:12px}.kpi .n{font-size:24px;line-height:30px}.kpi svg,.kpi .ft{display:none}.brand .sep,.brand #sub,.clock{display:none}}
 @media (max-width:560px){.ph{flex-wrap:wrap;row-gap:2px}.ph h3{font-size:14px}.bar1{padding:0 12px;gap:8px}.brand b{font-size:16px}.tools{gap:8px}.live{padding:3px 8px;font-size:11px}.hours{gap:2px}.hours div{height:22px}main{padding:16px 12px 30px;gap:16px}.state{padding:18px}.sum h2{font-size:16px;line-height:24px}.pad{padding:18px}.card{padding:16px;gap:12px}.ch{align-items:flex-start}.src{max-width:140px}.title{font-size:15.5px;line-height:22px}.quote{padding:12px}.quote .t{font-size:13.5px}.chip{padding:5px 11px}}
-@media (max-width:560px){.rk6{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rcat{padding:10px 10px 8px;gap:6px}.rcat .ri{width:24px;height:24px}.rcat .rv{font-size:18px;line-height:22px}.rcat .rs{gap:8px}.grp{flex-wrap:wrap;row-gap:4px}.grp .gs{order:9;flex-basis:100%;white-space:normal}.rnew{padding:10px 12px}.rnew .rnl{min-width:0;flex-basis:100%}.rgroup .ph .u{text-align:left}.iss{padding:12px}}
+@media (max-width:560px){.rk6{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rcat{padding:10px 10px 8px;gap:6px}.rcat .ri{width:24px;height:24px}.rcat .rv{font-size:18px;line-height:22px}.rcat .rs{gap:8px}.grp .tmp{order:10;margin-left:26px}.rank.tight.cols{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:minmax(0,1fr)}.rnew{padding:10px 12px}.rnew .rnl{min-width:0;flex-basis:100%}.rgroup .ph .u{text-align:left}.iss{padding:12px}}
 </style>
 </head>
 <body>
@@ -575,7 +578,8 @@ function drawChart(days){
 }
 // ── 12/10 리스크 분석: 운영자의 클로드 대시보드 '교보생명 뉴스 레이더'의 '리스크 분석'을 상황판으로 옮김 ──
 // 레이더 기준을 따른다: 6대 리스크 분야와 단어(이름만 쉬운 말로 — 컴플라이언스→당국·제재, 운영·ICT→사고·보안, 소비자→소비자·민원),
-//   골든타임 = 첫 보도 뒤 2시간, 급증 = 2배 이상(또는 새로 나옴) 빨강·1.5배 이상 노랑, 논조 = 날짜별 쌓은 막대, 매체별 = 주의 기사 많은 순.
+//   골든타임 = 첫 보도 뒤 2시간, 급증 = 2배 이상(또는 새로 나옴) 빨강·1.5배 이상 노랑, 매체별 = 주의 기사 많은 순.
+// 12/10 고침: '7일 논조 흐름' 막대는 오른쪽 '최근 7일 등급별 추이'와 겹쳐서 뺐다. 그 칸의 '오늘 확인·대응 비율' 한 줄은 머리줄로 옮겼다.
 // 레이더 단어만으로는 이 상황판의 확인·대응(🟡·🔴) 기사 절반이 어느 분야에도 안 들어가서(12/10 확인),
 //   신창재·지분·지급여력·금감원 같은 교보 맞춤 단어를 같은 분야에 더했다. 경쟁사 비교·인사·부고·수집 시각은 옮기지 않았다.
 // 새 부분은 모두 try/catch 안에서 돈다. 오류가 나도 기존 화면(경보 단계·목록·오른쪽 칸)은 그대로 나온다.
@@ -603,7 +607,7 @@ var RIC={
   f:'<path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/>',
   wave:'<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/>',
   up:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
-  bars:'<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',
+  warn:'<path d="M12 3.5L2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/>',
   paper:'<path d="M4 5h12v14H6a2 2 0 0 1-2-2z"/><path d="M16 9h4v8a2 2 0 0 1-2 2h-2"/><path d="M7.5 9h5M7.5 13h5"/>'
 };
 function rkErr(e){try{console.warn('리스크 분석 오류 (기존 화면은 그대로):',e);}catch(x){}}
@@ -662,26 +666,6 @@ function issCard(b,now,on){
     +'<div class="im"><span>기사 <b>'+b.L.length+'</b>건</span><span>매체 <b>'+b.ns+'</b>곳</span>'+(b.c?'<span class="badge b-c"><i></i>대응 '+b.c+'</span>':'')+(b.w?'<span class="badge b-w"><i></i>확인 '+b.w+'</span>':'')+(b.g?'<span class="badge b-g"><i></i>단순 '+b.g+'</span>':'')+'</div>'
     +'<div class="iw">'+b.words.map(function(w){return '<span class="kw">'+esc(w)+'</span>';}).join('')+'<button type="button" class="ib'+(on(b.k)?' on':'')+'" data-q="'+esc(b.k)+'" data-tg="1">이 묶음 '+b.L.length+'건 보기</button></div></article>';
 }
-// 7일 논조 흐름: 오른쪽 '최근 7일 등급별 추이'와 같은 그림 방식, 아래부터 대응·확인·단순
-function toneSvg(TD){
-  var W=340,H=168,pl=6,pr=6,pb=24,pt=20,iw=W-pl-pr,ih=H-pb-pt,tot=function(o){return o.c+o.w+o.g;};
-  var mx=Math.max(1,Math.max.apply(null,TD.map(tot))), bw=Math.min(26,iw/7*.55);
-  var s='<svg width="100%" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="최근 7일 날짜별 대응·확인·단순 기사 수">';
-  s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+(pt+ih+.5)+'" y2="'+(pt+ih+.5)+'" stroke="#2a3040"/>';
-  TD.forEach(function(o,i){
-    var cx=pl+iw/7*(i+.5), x=cx-bw/2, t=tot(o), bh=t?Math.max(6,t/mx*ih):0, y0=pt+ih-bh, isT=i===TD.length-1, lb=p2(o.d.getMonth()+1)+'/'+p2(o.d.getDate()), yb=pt+ih;
-    if(t){
-      s+='<clipPath id="rkc'+i+'"><rect x="'+x.toFixed(1)+'" y="'+y0.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="3"/></clipPath><g clip-path="url(#rkc'+i+')">';
-      [['#dc3c3d',o.c],['#fbb315',o.w],['#0aac23',o.g]].forEach(function(sg){if(!sg[1])return;var h=sg[1]/t*bh;s+='<rect x="'+x.toFixed(1)+'" y="'+(yb-h).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+sg[0]+'"/>';yb-=h;});
-      s+='</g>';
-      if(isT)s+='<rect x="'+(x-1.5).toFixed(1)+'" y="'+(y0-1.5).toFixed(1)+'" width="'+(bw+3).toFixed(1)+'" height="'+(bh+3).toFixed(1)+'" rx="4" fill="none" stroke="#c9a24a" stroke-width="1"/>';
-      s+='<text x="'+cx.toFixed(1)+'" y="'+(y0-6).toFixed(1)+'" font-size="11" fill="'+(isT?'#c9a24a':'#a4abbe')+'" text-anchor="middle" font-family="Source Code Pro,Consolas,monospace" font-weight="500">'+t+'</text>';
-    }
-    s+='<text x="'+cx.toFixed(1)+'" y="'+(H-6)+'" font-size="11" fill="'+(isT?'#c9a24a':'#a4abbe')+'" text-anchor="middle" font-family="Source Code Pro,Consolas,monospace">'+(isT?'오늘':lb)+'</text>';
-    s+='<rect class="hit" x="'+(pl+iw/7*i).toFixed(1)+'" y="'+pt+'" width="'+(iw/7).toFixed(1)+'" height="'+ih+'" fill="transparent" data-t="'+lb+' ('+DN[o.d.getDay()]+') · 대응 '+o.c+' · 확인 '+o.w+' · 단순 '+o.g+'"/>';
-  });
-  return s+'</svg>';
-}
 function renderRisk(today){
   var box=$('risk');if(!box)return;
   var now=Date.now(), since=addDay(today,-6).getTime(), Q={}, seen={}, news=[];
@@ -710,7 +694,7 @@ function renderRisk(today){
   news.forEach(function(r){var di=Math.round((day0(r.time).getTime()-today.getTime())/864e5);if(di<-6||di>0)return;kwords(r.title).forEach(function(w){(SC[w]=SC[w]||[0,0,0,0,0,0,0])[di+6]++;});});
   Object.keys(SC).forEach(function(w){var a=SC[w], avg=(a[0]+a[1]+a[2]+a[3]+a[4]+a[5])/6;if(a[6]>=3)SU.push({w:w,t:a[6],avg:avg,x:avg?a[6]/avg:null});});
   SU.sort(function(a,b){return (b.x===null?1e9:b.x)-(a.x===null?1e9:a.x)||b.t-a.t;});
-  // 4) 7일 논조 흐름 (인사·부고 뺌)
+  // 4) 날짜별 대응·확인·단순 수 (인사·부고 뺌) — 머리줄의 '오늘 확인·대응 비율'에 쓴다
   var TD=[];
   for(var k=6;k>=0;k--){(function(d){var a=d.getTime(), e=addDay(d,1).getTime(), o={d:d,c:0,w:0,g:0};news.forEach(function(r){var t=r.time.getTime(), x=cls(r.grade);if(t>=a&&t<e&&x)o[x]++;});TD.push(o);})(addDay(today,-k));}
   // 5) 매체별 주의 기사 (최근 7일 확인·대응)
@@ -725,8 +709,15 @@ function renderRisk(today){
   // ── 그리기 ──
   var on=function(x){return !!q&&q===String(x).toLowerCase();}, maxc=1, best=null;
   cats.forEach(function(c){var n=c.c+c.w;if(n>maxc)maxc=n;if(n&&(!best||n>best.c+best.w))best=c;});
-  var sum=bad.length?'최근 7일 확인·대응 '+bad.length+'건'+(best?' · 가장 많은 분야 '+best.nm+' '+(best.c+best.w)+'건':'')+' · 퍼지는 이슈 '+iss.length+'묶음':'최근 7일 확인·대응 기사 없음';
-  var h='<div class="grp">'+rkIc(RIC.radar)+'<b>리스크 분석</b><span class="gs">'+esc(sum)+'</span><i class="ln"></i><button type="button" class="gx" id="rkFold" aria-expanded="'+(RK.fold?'false':'true')+'">'+(RK.fold?'펼치기 ▼':'접기 ▲')+'</button></div>';
+  // 머리줄: 7일 요약 + 오늘 확인·대응 비율(앞 6일 평균과 비교) + 임시 등급 표시
+  var tT=TD[6], tn=tT.c+tT.w+tT.g, pn=0, pb=0, seg=[];
+  for(var i=0;i<6;i++){pn+=TD[i].c+TD[i].w+TD[i].g;pb+=TD[i].c+TD[i].w;}
+  if(bad.length){seg.push('최근 7일 확인·대응 '+bad.length+'건');if(best)seg.push('가장 많은 분야 '+best.nm+' '+(best.c+best.w)+'건');seg.push('퍼지는 이슈 '+iss.length+'묶음');}
+  else seg.push('최근 7일 확인·대응 기사 없음');
+  seg.push(tn?'오늘 확인·대응 비율 '+Math.round((tT.c+tT.w)/tn*100)+'% ('+tn+'건 중 '+(tT.c+tT.w)+'건)':'오늘 기사가 아직 없습니다');
+  if(pn)seg.push('앞 6일 평균 '+Math.round(pb/pn*100)+'%');
+  var h='<div class="grp">'+rkIc(RIC.radar)+'<b>리스크 분석</b>'+rkTmp(bad,news)+'<i class="ln"></i><button type="button" class="gx" id="rkFold" aria-expanded="'+(RK.fold?'false':'true')+'">'+(RK.fold?'펼치기 ▼':'접기 ▲')+'</button>'
+    +'<span class="gs">'+seg.map(function(s){return '<span>'+esc(s)+'</span>';}).join(' · ')+'</span></div>';
   h+='<section class="panel glass pad" aria-label="리스크 6분야"><div class="ph"><h3>'+rkIc(RIC.six)+'리스크 6분야</h3><span class="u">최근 7일 확인·대응 기사 · 누르면 아래 목록을 거릅니다</span></div><div class="rk6">';
   cats.forEach(function(c){
     var n=c.c+c.w, k2='분야:'+c.nm, ws=Object.keys(c.hit).sort(function(a,b){return c.hit[b]-c.hit[a];}).slice(0,3).join(' · ');
@@ -744,24 +735,26 @@ function renderRisk(today){
         return '<button type="button" class="tag'+(hot?' tc':mid?' tw':'')+(on(s.w)?' on':'')+'" data-q="'+esc(s.w)+'" data-tg="1" title="'+esc('오늘 '+s.t+'건 · 앞 6일 하루 평균 '+(Math.round(s.avg*10)/10)+'건'+(s.x===null?' (앞 6일에는 없던 단어)':''))+'">'+esc(s.w)+'<small>'+s.t+'건 · '+(s.x===null?'새로':rkFx(s.x)+'배')+'</small></button>';}).join('')
       +'</div><p class="rnote">빨강: 2배 이상 늘었거나 새로 나온 단어 · 노랑: 1.5배 이상 · 누르면 아래 목록에서 검색</p>'
       :'<span class="cnt">오늘 3번 이상 나온 단어가 아직 없습니다.</span>')+'</section>';
-  var tT=TD[6], tn=tT.c+tT.w+tT.g, pn=0, pb=0;
-  for(var i=0;i<6;i++){pn+=TD[i].c+TD[i].w+TD[i].g;pb+=TD[i].c+TD[i].w;}
-  var tnote=(tn?'오늘 확인·대응 비율 '+Math.round((tT.c+tT.w)/tn*100)+'% ('+tn+'건 중 '+(tT.c+tT.w)+'건)':'오늘 기사가 아직 없습니다')+(pn?' · 앞 6일 평균 '+Math.round(pb/pn*100)+'%':'');
+  // 매체별 주의 기사: 넓은 화면은 두 줄(1~4위 왼쪽, 5~8위 오른쪽), 폰은 한 줄
   var omax=OL.length?Math.max(1,OL[0].c+OL[0].w):1;
-  h+='<div class="rgrid"><section class="panel glass pad" aria-label="7일 논조 흐름"><div class="ph"><h3>'+rkIc(RIC.bars)+'7일 논조 흐름</h3><span class="u">인사·부고 빼고 · 단위: 건</span></div>'
-    +'<div class="chartbox" id="rkTone">'+toneSvg(TD)+'<div class="tip" id="rkTip"></div></div>'
-    +'<div class="legend"><span><i style="background:#dc3c3d"></i>대응</span><span><i style="background:#fbb315"></i>확인</span><span><i style="background:#0aac23"></i>단순</span></div>'
-    +'<p class="rnote">'+esc(tnote)+'</p></section>'
-    +'<section class="panel glass pad" aria-label="매체별 주의 기사"><div class="ph"><h3>'+rkIc(RIC.paper)+'매체별 주의 기사</h3><span class="u">최근 7일 확인·대응</span></div>'
-    +(OL.length?'<ol class="rank tight">'+OL.map(function(o,n){var k3='매체:'+o.s;
+  h+='<section class="panel glass pad" aria-label="매체별 주의 기사"><div class="ph"><h3>'+rkIc(RIC.paper)+'매체별 주의 기사</h3><span class="u">최근 7일 확인·대응 · 누르면 그 매체 기사만</span></div>'
+    +(OL.length?'<ol class="rank tight cols" style="--rows:'+Math.ceil(OL.length/2)+'">'+OL.map(function(o,n){var k3='매체:'+o.s;
         return '<li><button type="button" class="rb'+(on(k3)?' on':'')+'" data-q="'+esc(k3)+'" data-tg="1" title="누르면 아래 목록에 이 매체의 확인·대응 기사만 보입니다"><span class="rr"><span class="rl"><span class="no">'+(n+1)+'</span><span class="nm">'+esc(o.s)+'</span></span><span class="ct">'+(o.c?'<b class="cc">대응 '+o.c+'</b>':'')+(o.w?'<b class="cw">확인 '+o.w+'</b>':'')+'</span></span>'
           +'<span class="tr two"><i style="width:'+(o.c/omax*100).toFixed(1)+'%;background:var(--crit)"></i><i style="width:'+(o.w/omax*100).toFixed(1)+'%;background:var(--warn)"></i></span></button></li>';}).join('')+'</ol>'
       :'<div class="ok">✓ 최근 7일 확인·대응 기사가 없습니다.</div>')
-    +'</section></div>';
+    +'</section>';
   box.className='rgroup'+(RK.fold?' fold':'');
   box.innerHTML=h;
-  var tb=$('rkTone');
-  if(tb){var hs=tb.querySelectorAll('.hit');hover(tb,hs,$('rkTip'));[].forEach.call(hs,function(x){x.addEventListener('mouseenter',function(){x.setAttribute('fill','rgba(201,162,74,.07)');});x.addEventListener('mouseleave',function(){x.setAttribute('fill','transparent');});});}
+}
+// 12/10: AI 판단이 멈춘 동안(API 충전금 부족) 들어온 기사는 단어만 보고 매긴 임시 등급이다 — 알림 내용에 'AI 판단 실패'가 적힌 줄.
+// 최근 7일 확인·대응 기사 중 임시 등급이 있으면 머리줄에 작게 알리고, 0건이면 아무것도 안 그린다.
+function rkTmp(bad,news){
+  var isT=function(r){return String(r.text||'').indexOf('AI 판단 실패')>=0;}, n=bad.filter(isT).length;
+  if(!n)return '';
+  var last=null;news.some(function(r){if(String(r.text||'').indexOf('[판단]')>=0){last=r;return true;}return false;});
+  var stop=news.length&&isT(news[0]);
+  var tip='알림 내용에 \'AI 판단 실패\'가 적힌 기사는 AI가 아니라 단어만 보고 매긴 임시 등급입니다.'+(last?' 마지막 AI 판단: '+fmt(last.time):'');
+  return '<span class="tmp" title="'+esc(tip)+'">'+rkIc(RIC.warn)+'임시 등급 '+n+'건 포함 ('+(stop?'AI 판단 멈춤':'AI 판단 못 한 기사')+')</span>';
 }
 // 검색칸을 직접 고치면 눌린 표시(금색 테두리)도 맞춘다
 function rkMark(){
