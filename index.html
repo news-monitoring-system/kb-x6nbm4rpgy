@@ -280,6 +280,10 @@ footer{color:var(--ink3);font-size:11.5px;text-align:center;padding:4px 0 0}
 @media (max-width:700px){.kpis{grid-template-columns:repeat(2,1fr);gap:10px}.kpi{padding:12px}.kpi .n{font-size:24px;line-height:30px}.kpi svg,.kpi .ft{display:none}.brand .sep,.brand #sub,.clock{display:none}}
 @media (max-width:560px){.ph{flex-wrap:wrap;row-gap:2px}.ph h3{font-size:14px}.bar1{padding:0 12px;gap:8px}.brand b{font-size:16px}.tools{gap:8px}.live{padding:3px 8px;font-size:11px}.hours{gap:2px}.hours div{height:22px}main{padding:16px 12px 30px;gap:16px}.state{padding:18px}.sum h2{font-size:16px;line-height:24px}.pad{padding:18px}.card{padding:16px;gap:12px}.ch{align-items:flex-start}.src{max-width:140px}.title{font-size:15.5px;line-height:22px}.quote{padding:12px}.quote .t{font-size:13.5px}.chip{padding:5px 11px}}
 @media (max-width:560px){.rk6{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rcat{padding:10px 10px 8px;gap:6px}.rcat .ri{width:24px;height:24px}.rcat .rv{font-size:18px;line-height:22px}.rcat .rs{gap:8px}.grp .tmp{order:10;margin-left:26px}.rank.tight.cols{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:minmax(0,1fr)}.rnew{padding:10px 12px}.rnew .rnl{min-width:0;flex-basis:100%}.rgroup .ph .u{text-align:left}.iss{padding:12px}}
+
+#ptabs{display:flex;gap:8px;margin:0 0 4px}#ptabs button{background:var(--s2);color:var(--ink2);border:1px solid var(--line);border-radius:8px;padding:7px 14px;font:inherit;cursor:pointer}#ptabs button.on{color:var(--ink);border-color:var(--line2);background:var(--s3);font-weight:600}
+#ppl{display:none;flex-direction:column;gap:10px}#ppl .pf{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#ppl .pf button,#ppl .pc button{background:var(--s2);color:var(--ink2);border:1px solid var(--line);border-radius:8px;padding:5px 12px;font:inherit;cursor:pointer}#ppl .pf button.on{color:var(--ink);background:var(--s3);border-color:var(--line2)}#ppl input{flex:1;min-width:140px;background:var(--s1);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit}
+#ppl .pi{background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:12px 14px}#ppl .pm{display:flex;gap:8px;align-items:center;color:var(--ink2);font-size:12px;flex-wrap:wrap}#ppl .pm b{color:var(--ink)}#ppl .pn{background:#dc3c3d;color:#fff;border-radius:4px;padding:0 6px;font-size:11px;font-weight:700}#ppl .pt{display:block;margin:6px 0;color:var(--ink);font-weight:600;text-decoration:none}#ppl .pt:hover{text-decoration:underline}#ppl .pb{color:var(--ink2);font-size:13px;word-break:keep-all}#ppl .pj{margin-top:6px;font-size:12.5px;color:var(--ink)}#ppl .pc{margin-top:8px}
 </style>
 </head>
 <body>
@@ -294,6 +298,8 @@ footer{color:var(--ink3);font-size:11.5px;text-align:center;padding:4px 0 0}
   </div>
 </header>
 <main>
+  <div id="ptabs"><button class="on" data-t="a">기사 현황</button><button data-t="p">인사·부고</button></div>
+  <section id="ppl" aria-label="인사·부고"></section>
   <div class="rnew" id="rnew" hidden aria-live="polite"></div>
   <section class="state glass" id="state" aria-label="오늘 경보 단계"><div class="sum"><h2>불러오는 중…</h2></div></section>
   <section class="kpis" id="kpis" aria-label="오늘 핵심 숫자"></section>
@@ -862,6 +868,30 @@ load();setInterval(load,60000);
 setTimeout(function(){checkNew(true);},5000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden){load();checkNew(true);}});
 })();
+try{(function(){
+var P=[],pf='all',pq='',tab='a',e=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+var box=document.getElementById('ppl'), tabs=document.getElementById('ptabs');
+if(!box||!tabs)return;
+function show(t){tab=t;[].forEach.call(tabs.children,function(b){b.className=b.getAttribute('data-t')===t?'on':'';});
+ [].forEach.call(document.querySelector('main').children,function(c){if(c===tabs)return;if(c===box){c.style.display=t==='p'?'flex':'none';}else if(t==='p'){c.setAttribute('data-ph',c.style.display||'-');c.style.display='none';}else if(c.hasAttribute('data-ph')){var v=c.getAttribute('data-ph');c.style.display=v==='-'?'':v;c.removeAttribute('data-ph');}});
+ if(t==='p')draw();}
+function draw(){
+ var now=Date.now(),qq=pq.toLowerCase();
+ var L=P.filter(function(x){return(pf==='all'||x.k===pf)&&(!qq||(x.title+' '+x.lead).toLowerCase().indexOf(qq)>=0);});
+ var h='<div class="pf">'+['all','인사','부고'].map(function(k){return'<button data-f="'+k+'" class="'+(pf===k?'on':'')+'">'+(k==='all'?'전체':k)+'</button>';}).join('')+'<input id="pq" type="search" placeholder="제목, 내용 검색..." value="'+e(pq)+'"><span style="color:var(--ink3);font-size:12px">최근 14일 · '+L.length+'건</span></div>';
+ h+=L.length?L.map(function(x,i){var d=new Date(x.t),n=now-d.getTime()<3*3600*1000&&now>=d.getTime();
+  return'<div class="pi"><div class="pm">'+(n?'<span class="pn">NEW</span>':'')+'<b>'+e(x.k)+'</b><span>'+(d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+'</span></div><a class="pt" href="'+e(x.link)+'" target="_blank" rel="noopener">'+e(x.title)+'</a><div class="pb">'+e(x.lead)+'</div><div class="pj">'+e(x.j||'')+'</div><div class="pc"><button data-c="'+P.indexOf(x)+'">복사</button></div></div>';}).join(''):'<div class="pi">표시할 인사·부고가 없습니다. 자료가 쌓이는 중일 수 있습니다.</div>';
+ box.innerHTML=h;var q=document.getElementById('pq');q.oninput=function(){pq=this.value;var p=this.selectionStart;draw();var q2=document.getElementById('pq');q2.focus();try{q2.setSelectionRange(p,p);}catch(z){}};}
+box.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-f')){pf=b.getAttribute('data-f');draw();}
+ else if(b.hasAttribute('data-c')){var x=P[+b.getAttribute('data-c')],t=x.title+'\n'+x.lead;
+  var ok=function(){b.textContent='복사됨';setTimeout(function(){b.textContent='복사';},1500);};
+  try{navigator.clipboard.writeText(t).then(ok,function(){fb();});}catch(z){fb();}
+  function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(z){}a.remove();}}});
+tabs.addEventListener('click',function(ev){var b=ev.target.closest('button');if(b)show(b.getAttribute('data-t'));});
+function pull(){fetch('data.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.people){P=d.people;if(tab==='p'&&document.activeElement!==document.getElementById('pq'))draw();}}).catch(function(){});}
+pull();setInterval(pull,60000);
+})();}catch(e){}
 </script>
 </body>
 </html>
