@@ -298,8 +298,9 @@ footer{color:var(--ink3);font-size:11.5px;text-align:center;padding:4px 0 0}
   </div>
 </header>
 <main>
-  <div id="ptabs"><button class="on" data-t="a">기사 현황</button><button data-t="p">인사·부고</button></div>
+  <div id="ptabs"><button class="on" data-t="a">기사 현황</button><button data-t="p">인사·부고</button><button data-t="v">경쟁사 비교</button></div>
   <section id="ppl" aria-label="인사·부고"></section>
+  <section id="cmpv" aria-label="경쟁사 비교" style="display:none"></section>
   <div class="rnew" id="rnew" hidden aria-live="polite"></div>
   <section class="state glass" id="state" aria-label="오늘 경보 단계"><div class="sum"><h2>불러오는 중…</h2></div></section>
   <section class="kpis" id="kpis" aria-label="오늘 핵심 숫자"></section>
@@ -870,11 +871,13 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){loa
 })();
 try{(function(){
 var P=[],pf='all',pq='',tab='a',e=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
-var box=document.getElementById('ppl'), tabs=document.getElementById('ptabs');
+var box=document.getElementById('ppl'), tabs=document.getElementById('ptabs'), cv=document.getElementById('cmpv');
 if(!box||!tabs)return;
 function show(t){tab=t;[].forEach.call(tabs.children,function(b){b.className=b.getAttribute('data-t')===t?'on':'';});
- [].forEach.call(document.querySelector('main').children,function(c){if(c===tabs)return;if(c===box){c.style.display=t==='p'?'flex':'none';}else if(t==='p'){c.setAttribute('data-ph',c.style.display||'-');c.style.display='none';}else if(c.hasAttribute('data-ph')){var v=c.getAttribute('data-ph');c.style.display=v==='-'?'':v;c.removeAttribute('data-ph');}});
- if(t==='p')draw();}
+ [].forEach.call(document.querySelector('main').children,function(c){if(c===tabs)return;if(c===box){c.style.display=t==='p'?'flex':'none';}else if(c===cv){c.style.display=t==='v'?'block':'none';}else if(t!=='a'){if(!c.hasAttribute('data-ph'))c.setAttribute('data-ph',c.style.display||'-');c.style.display='none';}else if(c.hasAttribute('data-ph')){var v=c.getAttribute('data-ph');c.style.display=v==='-'?'':v;c.removeAttribute('data-ph');}});
+ if(t==='p')draw();
+ // 1/2 경쟁사 비교: 따로 만든 compare.html 을 처음 누를 때만 불러온다(매일 아침 갱신)
+ if(t==='v'&&cv){var day=new Date().toDateString();if(cv.getAttribute('data-d')!==day){cv.setAttribute('data-d',day);cv.innerHTML='<iframe title="경쟁사 비교" src="compare.html?_='+Date.now()+'" style="display:block;width:100%;height:calc(100vh - 150px);min-height:520px;border:1px solid var(--line);border-radius:12px;background:#f5f7fb"></iframe>';}}}
 function draw(){
  var now=Date.now(),qq=pq.toLowerCase();
  var L=P.filter(function(x){return(pf==='all'||x.k===pf)&&(!qq||(x.title+' '+x.lead).toLowerCase().indexOf(qq)>=0);});
